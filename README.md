@@ -21,7 +21,9 @@ pnpm verify:all
 pnpm bench:dag --bends --check --json reports/bends.json --svg reports/bends.svg
 ```
 
-Open `reports/gallery.html` to browse one case at a time. Both drawings use the same scale; expand either for a closer look. Open the run summary for aggregate metrics, or case details for individual warnings. See `reports/summary.md` for the Markdown table.
+The [Atlas](https://sigma-2026.github.io/orthel-bench/) opens with 75 thumbnails in 11 collections. Scroll through the sheet, pick a family such as [ports & handles](https://sigma-2026.github.io/orthel-bench/#family=fixed-ports), or search by title or case ID. Click a card to load its drawings; when a reference exists, both use the same scale. Share a case link, page through the filtered set, or return to your place on the sheet.
+
+To review a run offline, open `reports/gallery.html`: it embeds the drawings and needs no server. Case details list individual warnings; Run summary and `reports/summary.md` cover the whole run.
 
 To build the public demo locally, run `pnpm build:site` and serve `dist/site/`. It generates a fresh synthetic gallery and a drag lab; it never copies local replay reports.
 

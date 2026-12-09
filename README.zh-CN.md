@@ -6,7 +6,9 @@
 
 [![沙漏 DAG：orthel 与 elkjs 的同尺度绘图](docs/gallery.svg)](https://sigma-2026.github.io/orthel-bench/)
 
-图册每次展示一张输入图的两份布局，统一比例，点击右上角可放大。展开单例详情看告警，打开运行摘要看整批指标。本地执行 `pnpm build:site` 后，可用静态服务器打开 `dist/site/`；站点只使用新生成的合成案例和拖动实验台，不会复制本地回放报告。
+图册把 75 个案例分成 11 类，每张缩略图都取自实际布局。可以滚动浏览全册，也可以点选[固定端口](https://sigma-2026.github.io/orthel-bench/#family=fixed-ports)等分类，或按名称和案例 ID 搜索。点击卡片才加载详细绘图；有参考结果时，两图按同一比例展示。可以放大、分享单例链接、按当前筛选结果翻页，返回后继续从原位置浏览。
+
+本地报告 `reports/gallery.html` 自带所有绘图，可离线打开。展开单例详情看告警，运行摘要和 `reports/summary.md` 提供整批指标。用 `pnpm build:site` 生成的 `dist/site/` 可由静态服务器托管，只发布新生成的合成案例和拖动实验台，不会复制本地回放报告。
 
 ## 从空目录复测
 

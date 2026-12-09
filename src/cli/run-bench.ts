@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { buildFullCorpus } from "../corpus/topologies.js";
 import {
@@ -73,12 +73,25 @@ async function main(): Promise<void> {
   };
   const artifacts = writeGalleryArtifacts(outDir, "", reports, summary, meta);
   if (process.argv.includes("--public-site")) {
+    const dir = resolve(BENCH_ROOT, "dist/site/plates");
+    mkdirSync(dir, { recursive: true });
     writeFileSync(
       resolve(BENCH_ROOT, "dist/site/index.html"),
-      generateHtmlGallery(reports, summary, {
-        ...meta,
-        dragLabHref: "./drag/",
-      }),
+      generateHtmlGallery(
+        reports,
+        summary,
+        {
+          ...meta,
+          dragLabHref: "./drag/",
+        },
+        (html) => {
+          const name =
+            createHash("sha256").update(html).digest("hex").slice(0, 24) +
+            ".html";
+          writeFileSync(resolve(dir, name), html);
+          return "./plates/" + name;
+        },
+      ),
     );
   }
 

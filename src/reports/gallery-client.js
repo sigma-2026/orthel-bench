@@ -2,6 +2,24 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   const cases = [...document.querySelectorAll("template[data-id]")];
+  const cards = new Map(
+    [...document.querySelectorAll("[data-card]")].map((a) => [
+      a.dataset.card,
+      a,
+    ]),
+  );
+  const families = new Map(
+    [...document.querySelectorAll("[data-family]")].map((a) => [
+      a.dataset.family,
+      a,
+    ]),
+  );
+  let family = "all",
+    catalogY = 0,
+    lastCard = null;
+  const homeHash = () =>
+    family === "all" ? "#catalog" : "#family=" + encodeURIComponent(family);
+  const caseHash = (t) => "#case=" + encodeURIComponent(t.dataset.id);
   let visible = [],
     current = null,
     bridges = false;
@@ -10,11 +28,12 @@
       p.setAttribute("d", bridges ? p.dataset.bridgeD : p.dataset.plainD);
     $("bridges-toggle").setAttribute("aria-pressed", String(bridges));
   }
-  function show(t) {
+  let renderTicket = 0;
+  async function show(t) {
+    const ticket = ++renderTicket;
     current = t;
-    $("case").replaceChildren(...(t ? [t.content.cloneNode(true)] : []));
-    $("empty").hidden = !!t;
-    $("case-select").value = t?.dataset.id ?? "";
+    $("case").replaceChildren();
+
     const i = visible.indexOf(t);
     $("index").textContent = i + 1 + " / " + visible.length;
     $("prev").disabled = i < 1;
@@ -27,6 +46,32 @@
     ).replaceAll("-", " / ");
     $("plate-title").textContent = t?.dataset.title ?? "No matching cases";
     if (!t) return;
+    $("case-link").textContent = "Copy case link";
+    $("back-to-cases").href = homeHash();
+    $("back-to-cases").textContent = "← " + $("family-title").textContent;
+    if (t.dataset.src && !t.content.firstElementChild) {
+      $("case").textContent = "Loading drawing…";
+      try {
+        const response = await fetch(t.dataset.src);
+        if (!response.ok) throw new Error("Drawing unavailable");
+        const html = await response.text();
+        if (ticket !== renderTicket || current !== t) return;
+        t.innerHTML = html;
+        if (!t.content.querySelector(".compare")) {
+          t.innerHTML = "";
+          throw new Error("Invalid drawing");
+        }
+      } catch {
+        if (ticket !== renderTicket || current !== t) return;
+        const retry = document.createElement("button");
+        retry.className = "btn";
+        retry.textContent = "Retry";
+        retry.onclick = () => show(t);
+        $("case").replaceChildren("Could not load this drawing. ", retry);
+        return;
+      }
+    }
+    $("case").replaceChildren(t.content.cloneNode(true));
     const svg = [...$("case").querySelectorAll(".drawing svg")];
     if (svg.length === 2) {
       const boxes = svg.map((s) => s.viewBox.baseVal);
@@ -49,36 +94,130 @@
     visible = cases.filter((t) => {
       const d = t.dataset;
       return (
-        (d.title + " " + d.id).toLowerCase().includes(q) &&
-        (f === "all" ||
-          (f.startsWith("cat:") ? d.category === f.slice(4) : d[f] === "1"))
+        (family === "all" || d.category === family) &&
+        (
+          d.title +
+          " " +
+          d.id +
+          " " +
+          families.get(d.category).querySelector("span").textContent +
+          " " +
+          d.category
+        )
+          .toLowerCase()
+          .includes(q) &&
+        (f === "all" || d[f] === "1")
       );
     });
     if (sort === "score" || sort === "speedup")
       visible.sort((a, b) => Number(b.dataset[sort]) - Number(a.dataset[sort]));
     else if (sort === "id")
       visible.sort((a, b) => a.dataset.id.localeCompare(b.dataset.id));
-    $("case-select").replaceChildren(
-      ...visible.map((t) => new Option(t.dataset.title, t.dataset.id)),
+    $("contact-sheet").replaceChildren(
+      ...visible.map((t) => cards.get(t.dataset.id)),
     );
-    show(visible[0]);
+    $("matches").textContent =
+      visible.length + " of " + cases.length + " cases";
+    $("empty").hidden = !!visible.length;
+    $("family-title").textContent = families
+      .get(family)
+      .querySelector("span").textContent;
+    for (const [key, link] of families) {
+      if (key === family) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    }
+    $("filter-toggle").textContent =
+      f === "all" && sort === "collection" ? "Filter" : "Filter •";
+  }
+  function route(initial = false) {
+    const params = new URLSearchParams(location.hash.slice(1));
+    const t = cases.find((t) => t.dataset.id === params.get("case"));
+    const wasReading = !$("reader").hidden;
+    if (t) {
+      if (!wasReading) catalogY = window.scrollY;
+      // A direct link or browser history can point outside the current filters.
+      if (!visible.includes(t)) {
+        family = "all";
+        $("search").value = "";
+        $("filter").value = "all";
+        filter();
+      }
+      $("case-catalog").hidden = true;
+      $("reader").hidden = false;
+      show(t);
+      if (!initial) {
+        window.scrollTo(0, 0);
+        $("plate-title").focus({ preventScroll: true });
+      }
+    } else {
+      const requested = params.get("family");
+      const previousFamily = family;
+      family = families.has(requested) ? requested : "all";
+      $("reader").hidden = true;
+      $("case-catalog").hidden = false;
+      $("case").replaceChildren();
+      current = null;
+      filter();
+      if (wasReading) {
+        window.scrollTo(0, catalogY);
+        if (lastCard?.isConnected) lastCard.focus({ preventScroll: true });
+      } else if (
+        previousFamily !== family &&
+        $("case-catalog").getBoundingClientRect().top < 0
+      ) {
+        $("case-catalog").scrollIntoView({ block: "start" });
+      }
+    }
   }
   $("search").oninput = filter;
   $("sort").onchange = filter;
   $("filter").onchange = filter;
-  $("case-select").onchange = (e) =>
-    show(visible.find((t) => t.dataset.id === e.target.value));
-  $("prev").onclick = () => show(visible[visible.indexOf(current) - 1]);
-  $("next").onclick = () => show(visible[visible.indexOf(current) + 1]);
+  $("contact-sheet").addEventListener("click", (e) => {
+    const link = e.target.closest("[data-card]");
+    if (link) lastCard = link;
+  });
+  function turn(offset) {
+    const t = visible[visible.indexOf(current) + offset];
+    if (t) location.hash = caseHash(t);
+  }
+  $("prev").onclick = () => turn(-1);
+  $("next").onclick = () => turn(1);
+  document.addEventListener("keydown", (e) => {
+    if (
+      !current ||
+      e.altKey ||
+      e.ctrlKey ||
+      e.metaKey ||
+      e.shiftKey ||
+      document.querySelector("dialog[open]") ||
+      e.target.closest("input,select,textarea,summary")
+    )
+      return;
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+      e.preventDefault();
+      turn(e.key === "ArrowLeft" ? -1 : 1);
+    }
+  });
+  window.addEventListener("hashchange", () => route());
   $("filter-toggle").onclick = (e) => {
     $("filters").hidden = !$("filters").hidden;
     e.currentTarget.setAttribute("aria-expanded", String(!$("filters").hidden));
-    if (!$("filters").hidden) $("search").focus();
+    if (!$("filters").hidden) $("filter").focus();
   };
   $("clear").onclick = () => {
     $("search").value = "";
     $("filter").value = "all";
-    filter();
+    if (family !== "all") location.hash = "catalog";
+    else filter();
+  };
+  $("case-link").onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(location.href);
+      $("case-link").textContent = "Copied ✓";
+    } catch {
+      // Local files and some browser settings can disable clipboard access.
+      window.prompt("Copy this case URL", location.href);
+    }
   };
   $("run").onclick = () => $("run-dialog").showModal();
   for (const d of document.querySelectorAll("dialog"))
@@ -132,4 +271,5 @@
     }
   };
   filter();
+  route(true);
 })();

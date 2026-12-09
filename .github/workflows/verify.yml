@@ -96,6 +96,10 @@ jobs:
             node interactive/browser-smoke.mjs "$engine" > "reports/browser-$engine.json"
           done
 
+      - name: Verify gallery navigation, lazy drawings and offline reports
+        working-directory: orthel-bench
+        run: node interactive/atlas-smoke.mjs
+
       - name: Upload reports (galleries, Blind A/B PNG pack, summaries)
         if: always()
         uses: actions/upload-artifact@v4
