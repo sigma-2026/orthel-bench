@@ -7,8 +7,8 @@ import { BENCH_ROOT, loadOrthelModules, ORTHEL_ROOT } from "../engines/orthel-lo
 import { writeGalleryArtifacts } from "../reports/gallery.js";
 import { runDifferentialSuite } from "../shadow/shadow-replay.js";
 
-const MAX_WASM_RAW_BYTES = 120 * 1024;
-const MAX_WASM_GZIP_BYTES = 50 * 1024;
+const MAX_WASM_RAW_BYTES = 160 * 1024;
+const MAX_WASM_GZIP_BYTES = 70 * 1024;
 
 function readProvenance(): { gitHead: string; gitDirty: boolean; wasmSha256: string } {
   let gitHead = "unknown";

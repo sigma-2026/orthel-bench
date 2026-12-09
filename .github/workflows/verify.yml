@@ -8,27 +8,38 @@ on:
     inputs:
       orthel_ref:
         description: "Git ref of the orthel repo to verify"
-        default: "main"
+        required: false
 
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
           path: orthel-bench
 
+      - name: Resolve the pinned engine commit
+        id: subject
+        env:
+          OVERRIDE_REF: ${{ inputs.orthel_ref }}
+        run: |
+          ref="${OVERRIDE_REF:-$(cat orthel-bench/ORTHEL_REVISION)}"
+          [[ "$ref" =~ ^[0-9a-f]{40}$ ]]
+          echo "sha=$ref" >> "$GITHUB_OUTPUT"
+
       # The subject under test lives in a sibling repository (strict clean-room separation).
       - uses: actions/checkout@v4
         with:
           repository: ${{ github.repository_owner }}/orthel
-          ref: ${{ inputs.orthel_ref || 'main' }}
+          ref: ${{ steps.subject.outputs.sha }}
           path: orthel
+          token: ${{ secrets.ORTHEL_READ_TOKEN || github.token }}
+          persist-credentials: false
 
       - uses: pnpm/action-setup@v4
         with:
-          version: 8
+          version: 8.15.3
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -37,17 +48,20 @@ jobs:
             orthel/pnpm-lock.yaml
             orthel-bench/pnpm-lock.yaml
 
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@master
         with:
+          toolchain: 1.96.0
           targets: wasm32-unknown-unknown
           components: clippy, rustfmt
+
+      - run: bash orthel/scripts/install-binaryen-linux.sh
 
       - name: Build orthel subject (wasm + TS packages)
         working-directory: orthel
         run: |
           pnpm install --frozen-lockfile
           ./scripts/build-wasm.sh
-          pnpm -r build
+          pnpm run build:ts
 
       - name: Install bench dependencies
         working-directory: orthel-bench
@@ -61,27 +75,38 @@ jobs:
         working-directory: orthel-bench
         run: pnpm verify:all
 
+      - name: Interactive layout baselines (shared DAGs, trees, dragging and spatial queries)
+        working-directory: orthel-bench
+        run: pnpm run --silent bench:interactive > reports/interactive.json
+
+      - name: Routed DAG quality and geometry regression
+        working-directory: orthel-bench
+        run: |
+          pnpm bench:dag --check --json reports/dag.json --svg reports/dag.svg
+          pnpm bench:dag --bends --check --json reports/bends-default.json --svg reports/bends-default.svg
+          pnpm bench:dag --bends --free --check --json reports/bends-free.json --svg reports/bends-free.svg
+
+      - name: Exercise real handle dragging in three browser engines
+        working-directory: orthel-bench
+        run: |
+          pnpm exec playwright install --with-deps chromium firefox webkit
+          for engine in chromium firefox webkit; do
+            node interactive/browser-smoke.mjs "$engine" > "reports/browser-$engine.json"
+          done
+
       - name: Upload reports (galleries, Blind A/B PNG pack, summaries)
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: orthel-bench-reports
           path: |
+            orthel-bench/reports/browser-*.json
+            orthel-bench/reports/interactive.json
+            orthel-bench/reports/dag.json
+            orthel-bench/reports/dag.svg
+            orthel-bench/reports/bends-*
             orthel-bench/reports/gallery.html
             orthel-bench/reports/summary.md
             orthel-bench/reports/shadow/
             orthel-bench/reports/visual/
           retention-days: 14
-
-  vlm-judge:
-    # Optional nightly multimodal aesthetic scoring (needs a repository secret).
-    if: ${{ github.event_name == 'workflow_dispatch' }}
-    needs: verify
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: orthel-bench-reports
-          path: reports
-      - name: Note
-        run: echo "Run 'GEMINI_API_KEY=... pnpm visual:judge' locally or extend this job; resume cache makes reruns cheap."

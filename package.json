@@ -27,7 +27,10 @@
     "verify:all": "bash ./scripts/verify-all.sh",
     "lint": "tsc --noEmit && node scripts/check-isolation.mjs && cargo fmt --check && cargo clippy --release --all-targets -- -D warnings",
     "isolation": "node scripts/check-isolation.mjs",
-    "test:infra": "vitest run tests/09-bench-infrastructure.test.ts"
+    "test:infra": "vitest run tests/09-bench-infrastructure.test.ts",
+    "bench:interactive": "tsx interactive/compare.mjs",
+    "bench:react-flow": "node interactive/serve.mjs",
+    "bench:dag": "tsx interactive/dag-quality.mjs"
   },
   "dependencies": {
     "@resvg/resvg-js": "^2.6.2",
@@ -35,8 +38,21 @@
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
+    "@xyflow/react": "13.0.3",
+    "d3-dag": "2.0.0",
+    "esbuild": "0.25.12",
+    "flatbush": "4.9.0",
+    "playwright": "1.65.2",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
     "tsx": "^4.19.2",
     "typescript": "^5.7.2",
     "vitest": "^2.1.8"
+  },
+  "license": "MIT",
+  "packageManager": "pnpm@8.15.3",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sigma-2026/orthel-bench.git"
   }
 }

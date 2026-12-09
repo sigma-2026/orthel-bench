@@ -1,0 +1,56 @@
+{
+  "dag": {
+    "orthel": {
+      "medianMs": 4.782,
+      "p95Ms": 5.435,
+      "medianNodeSpan": 1198.52,
+      "medianCrossings": 19
+    },
+    "d3-dag": {
+      "medianMs": 6.737,
+      "p95Ms": 9.038,
+      "medianNodeSpan": 1442,
+      "medianCrossings": 20
+    }
+  },
+  "tree": {
+    "seeds": 64,
+    "improved": 60,
+    "medianGainPercent": 16.638,
+    "maxGainPercent": 40.22,
+    "balancedMedianMs": 0.078,
+    "compactMedianMs": 0.093
+  },
+  "drag": {
+    "oneShot": {
+      "p50Ms": 0.353,
+      "p95Ms": 0.657,
+      "reusedPercent": 0,
+      "missing": 0
+    },
+    "session": {
+      "p50Ms": 0.09,
+      "p95Ms": 0.13,
+      "reusedPercent": 95.238,
+      "missing": 0
+    }
+  },
+  "index": {
+    "256/1": {
+      "linearMs": 0.026,
+      "flatbushWithBuildMs": 0.154
+    },
+    "256/60": {
+      "linearMs": 0.184,
+      "flatbushWithBuildMs": 0.056
+    },
+    "4096/1": {
+      "linearMs": 0.052,
+      "flatbushWithBuildMs": 0.559
+    },
+    "4096/60": {
+      "linearMs": 3.182,
+      "flatbushWithBuildMs": 0.218
+    }
+  }
+}

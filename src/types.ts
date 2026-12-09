@@ -101,6 +101,7 @@ export interface InvariantViolation {
     | "NON_FINITE"
     | "NEGATIVE_BOUNDS"
     | "MISSING_NODE"
+    | "MISSING_GROUP"
     | "MISSING_PORT"
     | "MISSING_EDGE"
     | "NODE_OVERLAP"

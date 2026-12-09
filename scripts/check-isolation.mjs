@@ -15,7 +15,7 @@ const problems = [];
 
 function walk(dir, out = []) {
   for (const name of readdirSync(dir)) {
-    if (["node_modules", "target", "reports", ".git", "dist"].includes(name)) continue;
+    if (["node_modules", "target", ".git", "dist"].includes(name)) continue;
     const p = join(dir, name);
     if (statSync(p).isDirectory()) walk(p, out);
     else if (/\.(ts|mjs|js)$/.test(name)) out.push(p);
@@ -23,7 +23,7 @@ function walk(dir, out = []) {
   return out;
 }
 
-for (const dir of ["src", "tests", "scripts"]) {
+for (const dir of ["src", "tests", "scripts", "interactive"]) {
   for (const file of walk(join(root, dir))) {
     const rel = relative(root, file);
     if (rel === "scripts/check-isolation.mjs") continue;

@@ -1,7 +1,15 @@
 node_modules/
 dist/
 target/
-reports/
+/reports/
 *.log
 .DS_Store
 Cargo.lock
+
+# Local secrets and private replay data
+.env
+.env.*
+*.pem
+*.key
+*.p12
+/private-traffic/

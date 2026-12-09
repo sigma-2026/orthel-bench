@@ -1,0 +1,2580 @@
+{
+  "previousWasm": "018f892977b41f686abddf1adee45499c41de94fdbfac0c3c568ddbfdf1db1aa",
+  "currentWasm": "167c3c402b7701bd3c41ca4600b553febdd565e3bfda26015a2b739d6d4d7cec",
+  "options": {
+    "direction": "down",
+    "nodeSpacing": 32,
+    "layerSpacing": 64,
+    "padding": 0
+  },
+  "portConstraint": "fixedOrder",
+  "summary": {
+    "reference": {
+      "n": 12,
+      "medians": {
+        "crossings": [
+          19,
+          19
+        ],
+        "width": [
+          1198.52,
+          1198.52
+        ],
+        "bends": [
+          60,
+          54
+        ],
+        "length": [
+          13370.92,
+          13159.5
+        ],
+        "height": [
+          907,
+          907
+        ],
+        "ms": [
+          4.855,
+          5.076
+        ]
+      },
+      "improved": {
+        "crossings": 0,
+        "width": 0,
+        "bends": 11,
+        "length": 8
+      },
+      "regressed": {
+        "crossings": 0,
+        "width": 0,
+        "bends": 0,
+        "length": 0
+      }
+    },
+    "extended": {
+      "n": 36,
+      "medians": {
+        "crossings": [
+          36,
+          36
+        ],
+        "width": [
+          1933.96,
+          1933.96
+        ],
+        "bends": [
+          80,
+          80
+        ],
+        "length": [
+          23965.02,
+          23965.02
+        ],
+        "height": [
+          1051,
+          1051
+        ],
+        "ms": [
+          6.368,
+          6.702
+        ]
+      },
+      "improved": {
+        "crossings": 1,
+        "width": 0,
+        "bends": 27,
+        "length": 25
+      },
+      "regressed": {
+        "crossings": 0,
+        "width": 0,
+        "bends": 0,
+        "length": 0
+      }
+    },
+    "fork-join": {
+      "n": 16,
+      "medians": {
+        "crossings": [
+          20,
+          20
+        ],
+        "width": [
+          794.96,
+          794.96
+        ],
+        "bends": [
+          60,
+          56
+        ],
+        "length": [
+          10875.6,
+          10633.935
+        ],
+        "height": [
+          840,
+          840
+        ],
+        "ms": [
+          2.273,
+          2.573
+        ]
+      },
+      "improved": {
+        "crossings": 0,
+        "width": 0,
+        "bends": 12,
+        "length": 12
+      },
+      "regressed": {
+        "crossings": 0,
+        "width": 0,
+        "bends": 0,
+        "length": 0
+      }
+    },
+    "blind": {
+      "n": 30,
+      "medians": {
+        "crossings": [
+          140,
+          140
+        ],
+        "width": [
+          3502.5,
+          3502.5
+        ],
+        "bends": [
+          148,
+          138
+        ],
+        "length": [
+          60376.14,
+          60366.14
+        ],
+        "height": [
+          1214,
+          1214
+        ],
+        "ms": [
+          14.552,
+          16.405
+        ]
+      },
+      "improved": {
+        "crossings": 7,
+        "width": 4,
+        "bends": 28,
+        "length": 22
+      },
+      "regressed": {
+        "crossings": 0,
+        "width": 0,
+        "bends": 0,
+        "length": 0
+      }
+    },
+    "new-dense": {
+      "n": 24,
+      "medians": {
+        "crossings": [
+          107,
+          107
+        ],
+        "width": [
+          939.8,
+          939.8
+        ],
+        "bends": [
+          134,
+          130
+        ],
+        "length": [
+          25802.8,
+          23688.636
+        ],
+        "height": [
+          1040,
+          1040
+        ],
+        "ms": [
+          4.56,
+          5.142
+        ]
+      },
+      "improved": {
+        "crossings": 1,
+        "width": 5,
+        "bends": 18,
+        "length": 17
+      },
+      "regressed": {
+        "crossings": 0,
+        "width": 0,
+        "bends": 0,
+        "length": 0
+      }
+    }
+  },
+  "graphs": {
+    "reference/1": {
+      "nodes": 32,
+      "edges": 43,
+      "before": {
+        "crossings": 19,
+        "width": 1584,
+        "bends": 56,
+        "length": 15077.240379333496,
+        "height": 907,
+        "ms": 5.488833999999997
+      },
+      "after": {
+        "crossings": 19,
+        "width": 1584,
+        "bends": 52,
+        "length": 14771.240379333496,
+        "height": 907,
+        "ms": 5.9448329999999885
+      }
+    },
+    "reference/2": {
+      "nodes": 32,
+      "edges": 41,
+      "before": {
+        "crossings": 12,
+        "width": 1014.7999877929688,
+        "bends": 52,
+        "length": 11756.019916534424,
+        "height": 1042,
+        "ms": 4.6099590000000035
+      },
+      "after": {
+        "crossings": 12,
+        "width": 1014.7999877929688,
+        "bends": 50,
+        "length": 11756.019916534424,
+        "height": 1042,
+        "ms": 4.855625000000003
+      }
+    },
+    "reference/3": {
+      "nodes": 32,
+      "edges": 45,
+      "before": {
+        "crossings": 26,
+        "width": 1189.280029296875,
+        "bends": 60,
+        "length": 13053.239784240723,
+        "height": 1037,
+        "ms": 5.108208999999988
+      },
+      "after": {
+        "crossings": 26,
+        "width": 1189.280029296875,
+        "bends": 52,
+        "length": 12977.019813537598,
+        "height": 1037,
+        "ms": 5.3412919999999815
+      }
+    },
+    "reference/4": {
+      "nodes": 32,
+      "edges": 43,
+      "before": {
+        "crossings": 15,
+        "width": 940.8800048828125,
+        "bends": 70,
+        "length": 12637.089820861816,
+        "height": 1130,
+        "ms": 4.855250000000012
+      },
+      "after": {
+        "crossings": 15,
+        "width": 940.8800048828125,
+        "bends": 66,
+        "length": 12532.789833068848,
+        "height": 1130,
+        "ms": 5.130250000000018
+      }
+    },
+    "reference/5": {
+      "nodes": 32,
+      "edges": 45,
+      "before": {
+        "crossings": 28,
+        "width": 2082.5,
+        "bends": 60,
+        "length": 21285.66000366211,
+        "height": 898,
+        "ms": 5.139542000000006
+      },
+      "after": {
+        "crossings": 28,
+        "width": 2082.5,
+        "bends": 58,
+        "length": 21285.66000366211,
+        "height": 898,
+        "ms": 5.599083000000007
+      }
+    },
+    "reference/6": {
+      "nodes": 32,
+      "edges": 45,
+      "before": {
+        "crossings": 31,
+        "width": 1440,
+        "bends": 64,
+        "length": 16193.059852600098,
+        "height": 799,
+        "ms": 4.161707999999976
+      },
+      "after": {
+        "crossings": 31,
+        "width": 1440,
+        "bends": 60,
+        "length": 15923.149864196777,
+        "height": 799,
+        "ms": 4.299165999999957
+      }
+    },
+    "reference/7": {
+      "nodes": 32,
+      "edges": 46,
+      "before": {
+        "crossings": 28,
+        "width": 1643.5,
+        "bends": 50,
+        "length": 16856.399963378906,
+        "height": 1303,
+        "ms": 5.447999999999979
+      },
+      "after": {
+        "crossings": 28,
+        "width": 1643.5,
+        "bends": 48,
+        "length": 16846.399963378906,
+        "height": 1303,
+        "ms": 5.501666999999998
+      }
+    },
+    "reference/8": {
+      "nodes": 32,
+      "edges": 45,
+      "before": {
+        "crossings": 19,
+        "width": 1198.52001953125,
+        "bends": 60,
+        "length": 15190.299961090088,
+        "height": 1233,
+        "ms": 5.178083000000015
+      },
+      "after": {
+        "crossings": 19,
+        "width": 1198.52001953125,
+        "bends": 54,
+        "length": 15190.299961090088,
+        "height": 1233,
+        "ms": 5.628749999999968
+      }
+    },
+    "reference/9": {
+      "nodes": 32,
+      "edges": 44,
+      "before": {
+        "crossings": 19,
+        "width": 975.3200073242188,
+        "bends": 74,
+        "length": 13095.36003112793,
+        "height": 796,
+        "ms": 4.478375000000028
+      },
+      "after": {
+        "crossings": 19,
+        "width": 975.3200073242188,
+        "bends": 70,
+        "length": 13080.36003112793,
+        "height": 796,
+        "ms": 5.075792000000035
+      }
+    },
+    "reference/10": {
+      "nodes": 32,
+      "edges": 46,
+      "before": {
+        "crossings": 22,
+        "width": 942.8800048828125,
+        "bends": 72,
+        "length": 13370.919940948486,
+        "height": 1015,
+        "ms": 4.8548339999999826
+      },
+      "after": {
+        "crossings": 22,
+        "width": 942.8800048828125,
+        "bends": 64,
+        "length": 13159.499923706055,
+        "height": 1015,
+        "ms": 4.987707999999998
+      }
+    },
+    "reference/11": {
+      "nodes": 32,
+      "edges": 46,
+      "before": {
+        "crossings": 29,
+        "width": 1737,
+        "bends": 48,
+        "length": 15313.400177001953,
+        "height": 897,
+        "ms": 4.957083999999895
+      },
+      "after": {
+        "crossings": 29,
+        "width": 1737,
+        "bends": 48,
+        "length": 15313.400177001953,
+        "height": 897,
+        "ms": 4.895165999999904
+      }
+    },
+    "reference/12": {
+      "nodes": 32,
+      "edges": 44,
+      "before": {
+        "crossings": 11,
+        "width": 1261.52001953125,
+        "bends": 64,
+        "length": 12673.810287475586,
+        "height": 788,
+        "ms": 4.316500000000019
+      },
+      "after": {
+        "crossings": 11,
+        "width": 1261.52001953125,
+        "bends": 56,
+        "length": 12296.560287475586,
+        "height": 788,
+        "ms": 4.743791999999985
+      }
+    },
+    "extended/135791": {
+      "nodes": 32,
+      "edges": 46,
+      "before": {
+        "crossings": 27,
+        "width": 1760.800048828125,
+        "bends": 66,
+        "length": 19524.95022201538,
+        "height": 774,
+        "ms": 4.586542000000009
+      },
+      "after": {
+        "crossings": 27,
+        "width": 1760.800048828125,
+        "bends": 64,
+        "length": 19524.95022201538,
+        "height": 774,
+        "ms": 5.112290999999914
+      }
+    },
+    "extended/137128": {
+      "nodes": 44,
+      "edges": 62,
+      "before": {
+        "crossings": 45,
+        "width": 2879.5,
+        "bends": 66,
+        "length": 23965.020401000977,
+        "height": 926,
+        "ms": 6.769874999999956
+      },
+      "after": {
+        "crossings": 45,
+        "width": 2879.5,
+        "bends": 66,
+        "length": 23965.020401000977,
+        "height": 926,
+        "ms": 7.048166999999921
+      }
+    },
+    "extended/138465": {
+      "nodes": 56,
+      "edges": 76,
+      "before": {
+        "crossings": 83,
+        "width": 2438.1201171875,
+        "bends": 124,
+        "length": 39252.68119049072,
+        "height": 1088,
+        "ms": 8.947208000000046
+      },
+      "after": {
+        "crossings": 83,
+        "width": 2438.1201171875,
+        "bends": 114,
+        "length": 37951.60117340088,
+        "height": 1088,
+        "ms": 9.574250000000006
+      }
+    },
+    "extended/139802": {
+      "nodes": 32,
+      "edges": 41,
+      "before": {
+        "crossings": 7,
+        "width": 987.1199951171875,
+        "bends": 54,
+        "length": 13918.39990234375,
+        "height": 1272,
+        "ms": 4.925792000000001
+      },
+      "after": {
+        "crossings": 7,
+        "width": 987.1199951171875,
+        "bends": 50,
+        "length": 13870.919906616211,
+        "height": 1272,
+        "ms": 5.2116660000000365
+      }
+    },
+    "extended/141139": {
+      "nodes": 44,
+      "edges": 63,
+      "before": {
+        "crossings": 41,
+        "width": 1933.9599609375,
+        "bends": 106,
+        "length": 23876.640518188477,
+        "height": 913,
+        "ms": 7.4314580000000205
+      },
+      "after": {
+        "crossings": 41,
+        "width": 1933.9599609375,
+        "bends": 104,
+        "length": 23836.640518188477,
+        "height": 913,
+        "ms": 7.893249999999966
+      }
+    },
+    "extended/142476": {
+      "nodes": 56,
+      "edges": 79,
+      "before": {
+        "crossings": 77,
+        "width": 1999.5999755859375,
+        "bends": 152,
+        "length": 36246.34035587311,
+        "height": 948,
+        "ms": 10.656374999999912
+      },
+      "after": {
+        "crossings": 77,
+        "width": 1999.5999755859375,
+        "bends": 148,
+        "length": 36141.34035587311,
+        "height": 948,
+        "ms": 11.955874999999992
+      }
+    },
+    "extended/143813": {
+      "nodes": 32,
+      "edges": 45,
+      "before": {
+        "crossings": 24,
+        "width": 1296.1199951171875,
+        "bends": 70,
+        "length": 15824.550003051758,
+        "height": 1120,
+        "ms": 4.360625000000027
+      },
+      "after": {
+        "crossings": 24,
+        "width": 1296.1199951171875,
+        "bends": 66,
+        "length": 15645.84992980957,
+        "height": 1120,
+        "ms": 4.719458999999915
+      }
+    },
+    "extended/145150": {
+      "nodes": 44,
+      "edges": 60,
+      "before": {
+        "crossings": 41,
+        "width": 2667,
+        "bends": 70,
+        "length": 28482.159942626953,
+        "height": 1065,
+        "ms": 5.530416999999943
+      },
+      "after": {
+        "crossings": 41,
+        "width": 2667,
+        "bends": 68,
+        "length": 26636.919952392578,
+        "height": 1065,
+        "ms": 5.961999999999989
+      }
+    },
+    "extended/146487": {
+      "nodes": 56,
+      "edges": 80,
+      "before": {
+        "crossings": 88,
+        "width": 3969,
+        "bends": 116,
+        "length": 50559.90372467041,
+        "height": 964,
+        "ms": 10.529292000000169
+      },
+      "after": {
+        "crossings": 88,
+        "width": 3969,
+        "bends": 108,
+        "length": 48827.94376373291,
+        "height": 964,
+        "ms": 10.94420799999989
+      }
+    },
+    "extended/147824": {
+      "nodes": 32,
+      "edges": 43,
+      "before": {
+        "crossings": 27,
+        "width": 1685.6800537109375,
+        "bends": 62,
+        "length": 16649.560165405273,
+        "height": 771,
+        "ms": 4.4406249999999545
+      },
+      "after": {
+        "crossings": 27,
+        "width": 1685.6800537109375,
+        "bends": 52,
+        "length": 16577.240280151367,
+        "height": 771,
+        "ms": 4.8123749999999745
+      }
+    },
+    "extended/149161": {
+      "nodes": 44,
+      "edges": 54,
+      "before": {
+        "crossings": 31,
+        "width": 1463.1199951171875,
+        "bends": 80,
+        "length": 18874.260526657104,
+        "height": 1051,
+        "ms": 4.938957999999957
+      },
+      "after": {
+        "crossings": 31,
+        "width": 1463.1199951171875,
+        "bends": 80,
+        "length": 18874.260526657104,
+        "height": 1051,
+        "ms": 5.283000000000129
+      }
+    },
+    "extended/150498": {
+      "nodes": 56,
+      "edges": 81,
+      "before": {
+        "crossings": 76,
+        "width": 3447.659912109375,
+        "bends": 100,
+        "length": 48245.17807006836,
+        "height": 1168,
+        "ms": 10.589791999999989
+      },
+      "after": {
+        "crossings": 76,
+        "width": 3447.659912109375,
+        "bends": 96,
+        "length": 47917.57809448242,
+        "height": 1168,
+        "ms": 11.431084000000055
+      }
+    },
+    "extended/151835": {
+      "nodes": 32,
+      "edges": 38,
+      "before": {
+        "crossings": 14,
+        "width": 1865,
+        "bends": 44,
+        "length": 11801.299819946289,
+        "height": 663,
+        "ms": 3.491042000000107
+      },
+      "after": {
+        "crossings": 14,
+        "width": 1865,
+        "bends": 44,
+        "length": 11801.299819946289,
+        "height": 663,
+        "ms": 3.681707999999844
+      }
+    },
+    "extended/153172": {
+      "nodes": 44,
+      "edges": 62,
+      "before": {
+        "crossings": 39,
+        "width": 1287.43994140625,
+        "bends": 100,
+        "length": 19870.529529571533,
+        "height": 1220,
+        "ms": 8.15254200000004
+      },
+      "after": {
+        "crossings": 39,
+        "width": 1287.43994140625,
+        "bends": 86,
+        "length": 19670.829483032227,
+        "height": 1220,
+        "ms": 9.705666000000065
+      }
+    },
+    "extended/154509": {
+      "nodes": 56,
+      "edges": 80,
+      "before": {
+        "crossings": 83,
+        "width": 2092.0400390625,
+        "bends": 154,
+        "length": 41030.520080566406,
+        "height": 1194,
+        "ms": 10.71875
+      },
+      "after": {
+        "crossings": 83,
+        "width": 2092.0400390625,
+        "bends": 142,
+        "length": 40255.22009277344,
+        "height": 1194,
+        "ms": 11.967166000000134
+      }
+    },
+    "extended/155846": {
+      "nodes": 32,
+      "edges": 41,
+      "before": {
+        "crossings": 15,
+        "width": 1225,
+        "bends": 60,
+        "length": 15219.36003112793,
+        "height": 1051,
+        "ms": 4.152042000000165
+      },
+      "after": {
+        "crossings": 15,
+        "width": 1225,
+        "bends": 60,
+        "length": 15219.36003112793,
+        "height": 1051,
+        "ms": 4.643708000000061
+      }
+    },
+    "extended/157183": {
+      "nodes": 44,
+      "edges": 62,
+      "before": {
+        "crossings": 35,
+        "width": 2583,
+        "bends": 84,
+        "length": 35042.839522361755,
+        "height": 960,
+        "ms": 7.138333000000102
+      },
+      "after": {
+        "crossings": 35,
+        "width": 2583,
+        "bends": 80,
+        "length": 35022.83952331543,
+        "height": 960,
+        "ms": 7.416874999999891
+      }
+    },
+    "extended/158520": {
+      "nodes": 56,
+      "edges": 78,
+      "before": {
+        "crossings": 76,
+        "width": 1901.4000244140625,
+        "bends": 142,
+        "length": 35048.46983337402,
+        "height": 1178,
+        "ms": 9.952125000000024
+      },
+      "after": {
+        "crossings": 76,
+        "width": 1901.4000244140625,
+        "bends": 132,
+        "length": 34537.949798583984,
+        "height": 1178,
+        "ms": 10.348124999999982
+      }
+    },
+    "extended/159857": {
+      "nodes": 32,
+      "edges": 46,
+      "before": {
+        "crossings": 19,
+        "width": 2129,
+        "bends": 54,
+        "length": 18509.04022216797,
+        "height": 1142,
+        "ms": 4.2737090000000535
+      },
+      "after": {
+        "crossings": 19,
+        "width": 2129,
+        "bends": 52,
+        "length": 18416.88018798828,
+        "height": 1142,
+        "ms": 4.754833999999846
+      }
+    },
+    "extended/161194": {
+      "nodes": 44,
+      "edges": 61,
+      "before": {
+        "crossings": 50,
+        "width": 1687.8800048828125,
+        "bends": 108,
+        "length": 30027.72945022583,
+        "height": 900,
+        "ms": 6.144416999999976
+      },
+      "after": {
+        "crossings": 50,
+        "width": 1687.8800048828125,
+        "bends": 108,
+        "length": 30027.72945022583,
+        "height": 900,
+        "ms": 6.670333000000028
+      }
+    },
+    "extended/162531": {
+      "nodes": 56,
+      "edges": 77,
+      "before": {
+        "crossings": 65,
+        "width": 3577,
+        "bends": 86,
+        "length": 46519.380111694336,
+        "height": 1553,
+        "ms": 9.893375000000106
+      },
+      "after": {
+        "crossings": 65,
+        "width": 3577,
+        "bends": 86,
+        "length": 46519.380111694336,
+        "height": 1553,
+        "ms": 10.221209000000044
+      }
+    },
+    "extended/163868": {
+      "nodes": 32,
+      "edges": 44,
+      "before": {
+        "crossings": 18,
+        "width": 1877.5,
+        "bends": 36,
+        "length": 12223.92007446289,
+        "height": 1034,
+        "ms": 4.377665999999863
+      },
+      "after": {
+        "crossings": 18,
+        "width": 1877.5,
+        "bends": 34,
+        "length": 12092.88003540039,
+        "height": 1034,
+        "ms": 4.3680000000001655
+      }
+    },
+    "extended/165205": {
+      "nodes": 44,
+      "edges": 62,
+      "before": {
+        "crossings": 34,
+        "width": 3145.5,
+        "bends": 70,
+        "length": 30609.72484588623,
+        "height": 930,
+        "ms": 7.162540999999919
+      },
+      "after": {
+        "crossings": 34,
+        "width": 3145.5,
+        "bends": 70,
+        "length": 30609.72484588623,
+        "height": 930,
+        "ms": 7.619625000000042
+      }
+    },
+    "extended/166542": {
+      "nodes": 56,
+      "edges": 84,
+      "before": {
+        "crossings": 148,
+        "width": 3263.5,
+        "bends": 114,
+        "length": 53380.399658203125,
+        "height": 1412,
+        "ms": 13.474084000000175
+      },
+      "after": {
+        "crossings": 148,
+        "width": 3263.5,
+        "bends": 110,
+        "length": 52731.7197265625,
+        "height": 1412,
+        "ms": 14.172416000000112
+      }
+    },
+    "extended/167879": {
+      "nodes": 32,
+      "edges": 45,
+      "before": {
+        "crossings": 28,
+        "width": 909.8400268554688,
+        "bends": 68,
+        "length": 13671.500039100647,
+        "height": 1059,
+        "ms": 4.048375000000078
+      },
+      "after": {
+        "crossings": 28,
+        "width": 909.8400268554688,
+        "bends": 64,
+        "length": 13649.500031471252,
+        "height": 1059,
+        "ms": 4.2882079999999405
+      }
+    },
+    "extended/169216": {
+      "nodes": 44,
+      "edges": 59,
+      "before": {
+        "crossings": 22,
+        "width": 1827,
+        "bends": 56,
+        "length": 17816.98028564453,
+        "height": 1414,
+        "ms": 6.368167000000085
+      },
+      "after": {
+        "crossings": 22,
+        "width": 1827,
+        "bends": 52,
+        "length": 17758.840270996094,
+        "height": 1414,
+        "ms": 6.701583999999912
+      }
+    },
+    "extended/170553": {
+      "nodes": 56,
+      "edges": 82,
+      "before": {
+        "crossings": 77,
+        "width": 3369,
+        "bends": 100,
+        "length": 41931.079193115234,
+        "height": 1315,
+        "ms": 11.624667000000045
+      },
+      "after": {
+        "crossings": 77,
+        "width": 3369,
+        "bends": 96,
+        "length": 41861.259185791016,
+        "height": 1315,
+        "ms": 13.399540999999772
+      }
+    },
+    "extended/171890": {
+      "nodes": 32,
+      "edges": 46,
+      "before": {
+        "crossings": 24,
+        "width": 1368.280029296875,
+        "bends": 80,
+        "length": 18187.354522705078,
+        "height": 1026,
+        "ms": 5.197208000000046
+      },
+      "after": {
+        "crossings": 24,
+        "width": 1368.280029296875,
+        "bends": 74,
+        "length": 18076.994537353516,
+        "height": 1026,
+        "ms": 5.817667000000256
+      }
+    },
+    "extended/173227": {
+      "nodes": 44,
+      "edges": 61,
+      "before": {
+        "crossings": 34,
+        "width": 1839,
+        "bends": 110,
+        "length": 25067.06020450592,
+        "height": 957,
+        "ms": 6.087499999999636
+      },
+      "after": {
+        "crossings": 34,
+        "width": 1839,
+        "bends": 100,
+        "length": 24755.800194740295,
+        "height": 957,
+        "ms": 6.569500000000062
+      }
+    },
+    "extended/174564": {
+      "nodes": 56,
+      "edges": 79,
+      "before": {
+        "crossings": 87,
+        "width": 1951.9200439453125,
+        "bends": 140,
+        "length": 35906.130126953125,
+        "height": 1097,
+        "ms": 10.560291999999663
+      },
+      "after": {
+        "crossings": 87,
+        "width": 1951.9200439453125,
+        "bends": 136,
+        "length": 35906.130126953125,
+        "height": 1097,
+        "ms": 11.126209000000017
+      }
+    },
+    "extended/175901": {
+      "nodes": 32,
+      "edges": 45,
+      "before": {
+        "crossings": 25,
+        "width": 1160.4000244140625,
+        "bends": 66,
+        "length": 15276.480010986328,
+        "height": 1044,
+        "ms": 5.027499999999691
+      },
+      "after": {
+        "crossings": 25,
+        "width": 1160.4000244140625,
+        "bends": 58,
+        "length": 15188.560089111328,
+        "height": 1044,
+        "ms": 5.148791999999958
+      }
+    },
+    "extended/177238": {
+      "nodes": 44,
+      "edges": 61,
+      "before": {
+        "crossings": 36,
+        "width": 2281.5,
+        "bends": 60,
+        "length": 22453.279708862305,
+        "height": 1010,
+        "ms": 5.368790999999874
+      },
+      "after": {
+        "crossings": 36,
+        "width": 2281.5,
+        "bends": 60,
+        "length": 22453.279708862305,
+        "height": 1010,
+        "ms": 5.674457999999959
+      }
+    },
+    "extended/178575": {
+      "nodes": 56,
+      "edges": 81,
+      "before": {
+        "crossings": 81,
+        "width": 2207.919921875,
+        "bends": 136,
+        "length": 37945.678997039795,
+        "height": 1093,
+        "ms": 10.074833000000126
+      },
+      "after": {
+        "crossings": 81,
+        "width": 2207.919921875,
+        "bends": 136,
+        "length": 37945.678997039795,
+        "height": 1093,
+        "ms": 11.465458000000126
+      }
+    },
+    "extended/179912": {
+      "nodes": 32,
+      "edges": 46,
+      "before": {
+        "crossings": 19,
+        "width": 1275.47998046875,
+        "bends": 68,
+        "length": 15411.779495239258,
+        "height": 911,
+        "ms": 4.423457999999755
+      },
+      "after": {
+        "crossings": 19,
+        "width": 1275.47998046875,
+        "bends": 62,
+        "length": 15211.619583129883,
+        "height": 911,
+        "ms": 4.877917000000252
+      }
+    },
+    "extended/181249": {
+      "nodes": 44,
+      "edges": 64,
+      "before": {
+        "crossings": 59,
+        "width": 1976.0799560546875,
+        "bends": 112,
+        "length": 28522.579503059387,
+        "height": 1046,
+        "ms": 8.543416999999863
+      },
+      "after": {
+        "crossings": 59,
+        "width": 1976.0799560546875,
+        "bends": 104,
+        "length": 28402.899498939514,
+        "height": 1046,
+        "ms": 8.92941699999983
+      }
+    },
+    "extended/182586": {
+      "nodes": 56,
+      "edges": 78,
+      "before": {
+        "crossings": 78,
+        "width": 3240.5,
+        "bends": 96,
+        "length": 38815.66133117676,
+        "height": 1097,
+        "ms": 10.02816699999994
+      },
+      "after": {
+        "crossings": 77,
+        "width": 3240.5,
+        "bends": 94,
+        "length": 38269.54145812988,
+        "height": 1097,
+        "ms": 10.73937500000011
+      }
+    },
+    "fork-join/39831": {
+      "nodes": 29,
+      "edges": 59,
+      "before": {
+        "crossings": 36,
+        "width": 826.0800170898438,
+        "bends": 100,
+        "length": 18189.100009918213,
+        "height": 1060,
+        "ms": 3.5383750000000873
+      },
+      "after": {
+        "crossings": 36,
+        "width": 826.0800170898438,
+        "bends": 96,
+        "length": 17985.270023345947,
+        "height": 1060,
+        "ms": 3.968959000000268
+      }
+    },
+    "fork-join/40442": {
+      "nodes": 28,
+      "edges": 52,
+      "before": {
+        "crossings": 18,
+        "width": 1066,
+        "bends": 56,
+        "length": 10875.599914550781,
+        "height": 859,
+        "ms": 2.3679160000001502
+      },
+      "after": {
+        "crossings": 18,
+        "width": 1066,
+        "bends": 56,
+        "length": 10875.599914550781,
+        "height": 859,
+        "ms": 2.6253750000000764
+      }
+    },
+    "fork-join/41053": {
+      "nodes": 21,
+      "edges": 36,
+      "before": {
+        "crossings": 10,
+        "width": 623,
+        "bends": 42,
+        "length": 7310.819931983948,
+        "height": 1057,
+        "ms": 1.7435420000001614
+      },
+      "after": {
+        "crossings": 10,
+        "width": 623,
+        "bends": 36,
+        "length": 7219.039932250977,
+        "height": 1057,
+        "ms": 1.8794170000001031
+      }
+    },
+    "fork-join/41664": {
+      "nodes": 23,
+      "edges": 45,
+      "before": {
+        "crossings": 30,
+        "width": 794.9600219726562,
+        "bends": 66,
+        "length": 11249.560115814209,
+        "height": 802,
+        "ms": 2.049083999999766
+      },
+      "after": {
+        "crossings": 30,
+        "width": 794.9600219726562,
+        "bends": 60,
+        "length": 11191.400115966797,
+        "height": 802,
+        "ms": 2.29950000000008
+      }
+    },
+    "fork-join/42275": {
+      "nodes": 21,
+      "edges": 44,
+      "before": {
+        "crossings": 33,
+        "width": 730,
+        "bends": 60,
+        "length": 9885.839973449707,
+        "height": 796,
+        "ms": 2.4703749999998763
+      },
+      "after": {
+        "crossings": 33,
+        "width": 730,
+        "bends": 56,
+        "length": 9871.339973449707,
+        "height": 796,
+        "ms": 2.7464169999998376
+      }
+    },
+    "fork-join/42886": {
+      "nodes": 23,
+      "edges": 42,
+      "before": {
+        "crossings": 13,
+        "width": 939,
+        "bends": 42,
+        "length": 9785.950012207031,
+        "height": 791,
+        "ms": 1.7798750000001746
+      },
+      "after": {
+        "crossings": 13,
+        "width": 939,
+        "bends": 42,
+        "length": 9785.949981689453,
+        "height": 791,
+        "ms": 1.9669999999996435
+      }
+    },
+    "fork-join/43497": {
+      "nodes": 26,
+      "edges": 53,
+      "before": {
+        "crossings": 49,
+        "width": 1014.760009765625,
+        "bends": 72,
+        "length": 15005.979858398438,
+        "height": 795,
+        "ms": 3.105124999999589
+      },
+      "after": {
+        "crossings": 49,
+        "width": 1014.760009765625,
+        "bends": 70,
+        "length": 14995.979858398438,
+        "height": 795,
+        "ms": 3.3978750000001128
+      }
+    },
+    "fork-join/44108": {
+      "nodes": 26,
+      "edges": 48,
+      "before": {
+        "crossings": 20,
+        "width": 1013,
+        "bends": 62,
+        "length": 12197.339782714844,
+        "height": 792,
+        "ms": 2.201292000000194
+      },
+      "after": {
+        "crossings": 20,
+        "width": 1013,
+        "bends": 54,
+        "length": 10633.935302734375,
+        "height": 792,
+        "ms": 2.5940420000001723
+      }
+    },
+    "fork-join/44719": {
+      "nodes": 25,
+      "edges": 41,
+      "before": {
+        "crossings": 13,
+        "width": 706.52001953125,
+        "bends": 56,
+        "length": 9306.350006103516,
+        "height": 943,
+        "ms": 1.9580409999998665
+      },
+      "after": {
+        "crossings": 13,
+        "width": 706.52001953125,
+        "bends": 52,
+        "length": 9268.240020751953,
+        "height": 943,
+        "ms": 2.308375000000069
+      }
+    },
+    "fork-join/45330": {
+      "nodes": 25,
+      "edges": 46,
+      "before": {
+        "crossings": 24,
+        "width": 704.5999755859375,
+        "bends": 66,
+        "length": 11744.150001525879,
+        "height": 958,
+        "ms": 2.6501250000001164
+      },
+      "after": {
+        "crossings": 24,
+        "width": 704.5999755859375,
+        "bends": 60,
+        "length": 11532.329986572266,
+        "height": 958,
+        "ms": 3.115792000000056
+      }
+    },
+    "fork-join/45941": {
+      "nodes": 21,
+      "edges": 36,
+      "before": {
+        "crossings": 5,
+        "width": 568.6799926757812,
+        "bends": 44,
+        "length": 7251.330093383789,
+        "height": 930,
+        "ms": 1.5719999999996617
+      },
+      "after": {
+        "crossings": 5,
+        "width": 568.6799926757812,
+        "bends": 40,
+        "length": 6933.230087280273,
+        "height": 930,
+        "ms": 1.7144590000002609
+      }
+    },
+    "fork-join/46552": {
+      "nodes": 25,
+      "edges": 42,
+      "before": {
+        "crossings": 15,
+        "width": 959,
+        "bends": 52,
+        "length": 8735.00016784668,
+        "height": 814,
+        "ms": 2.272958000000017
+      },
+      "after": {
+        "crossings": 15,
+        "width": 959,
+        "bends": 46,
+        "length": 7813.168998718262,
+        "height": 814,
+        "ms": 2.572708000000148
+      }
+    },
+    "fork-join/47163": {
+      "nodes": 25,
+      "edges": 49,
+      "before": {
+        "crossings": 22,
+        "width": 912,
+        "bends": 68,
+        "length": 12855.220116615295,
+        "height": 840,
+        "ms": 2.385041999999885
+      },
+      "after": {
+        "crossings": 22,
+        "width": 912,
+        "bends": 68,
+        "length": 12855.220101356506,
+        "height": 840,
+        "ms": 2.5072909999998956
+      }
+    },
+    "fork-join/47774": {
+      "nodes": 26,
+      "edges": 47,
+      "before": {
+        "crossings": 20,
+        "width": 684.1199951171875,
+        "bends": 62,
+        "length": 11227.599788665771,
+        "height": 1063,
+        "ms": 2.4164590000000317
+      },
+      "after": {
+        "crossings": 20,
+        "width": 684.1199951171875,
+        "bends": 56,
+        "length": 11171.439800262451,
+        "height": 1063,
+        "ms": 2.641458000000057
+      }
+    },
+    "fork-join/48385": {
+      "nodes": 29,
+      "edges": 56,
+      "before": {
+        "crossings": 36,
+        "width": 919,
+        "bends": 98,
+        "length": 17205.359948158264,
+        "height": 931,
+        "ms": 2.9670420000002196
+      },
+      "after": {
+        "crossings": 36,
+        "width": 919,
+        "bends": 94,
+        "length": 17187.359948158264,
+        "height": 931,
+        "ms": 3.467624999999771
+      }
+    },
+    "fork-join/48996": {
+      "nodes": 24,
+      "edges": 41,
+      "before": {
+        "crossings": 14,
+        "width": 784,
+        "bends": 54,
+        "length": 8779.239938735962,
+        "height": 794,
+        "ms": 1.9617499999999382
+      },
+      "after": {
+        "crossings": 14,
+        "width": 784,
+        "bends": 54,
+        "length": 8779.239923477173,
+        "height": 794,
+        "ms": 2.174167000000125
+      }
+    },
+    "blind/2348424557": {
+      "nodes": 24,
+      "edges": 31,
+      "before": {
+        "crossings": 4,
+        "width": 1039.5999755859375,
+        "bends": 34,
+        "length": 8349.3200340271,
+        "height": 653,
+        "ms": 2.2789169999996375
+      },
+      "after": {
+        "crossings": 4,
+        "width": 1024,
+        "bends": 32,
+        "length": 7639.772075653076,
+        "height": 653,
+        "ms": 2.4274169999998776
+      }
+    },
+    "blind/2348455678": {
+      "nodes": 48,
+      "edges": 66,
+      "before": {
+        "crossings": 36,
+        "width": 1991.760009765625,
+        "bends": 126,
+        "length": 29040.85952758789,
+        "height": 1085,
+        "ms": 8.504292000000078
+      },
+      "after": {
+        "crossings": 36,
+        "width": 1960,
+        "bends": 110,
+        "length": 21859.564849853516,
+        "height": 1085,
+        "ms": 9.51837499999965
+      }
+    },
+    "blind/2348486799": {
+      "nodes": 72,
+      "edges": 100,
+      "before": {
+        "crossings": 102,
+        "width": 4037.5,
+        "bends": 124,
+        "length": 64980.001525878906,
+        "height": 1214,
+        "ms": 13.33133399999997
+      },
+      "after": {
+        "crossings": 102,
+        "width": 4037.5,
+        "bends": 118,
+        "length": 64888.881408691406,
+        "height": 1214,
+        "ms": 13.934291999999914
+      }
+    },
+    "blind/2348517920": {
+      "nodes": 96,
+      "edges": 133,
+      "before": {
+        "crossings": 241,
+        "width": 3816,
+        "bends": 264,
+        "length": 118183.52301597595,
+        "height": 1637,
+        "ms": 20.364000000000033
+      },
+      "after": {
+        "crossings": 240,
+        "width": 3816,
+        "bends": 258,
+        "length": 115985.48297691345,
+        "height": 1637,
+        "ms": 22.893082999999933
+      }
+    },
+    "blind/2348549041": {
+      "nodes": 128,
+      "edges": 182,
+      "before": {
+        "crossings": 486,
+        "width": 8344.5,
+        "bends": 264,
+        "length": 220813.11080932617,
+        "height": 1733,
+        "ms": 30.48104199999989
+      },
+      "after": {
+        "crossings": 481,
+        "width": 8344.5,
+        "bends": 258,
+        "length": 220597.79049682617,
+        "height": 1733,
+        "ms": 32.086791000000176
+      }
+    },
+    "blind/2348580162": {
+      "nodes": 24,
+      "edges": 30,
+      "before": {
+        "crossings": 7,
+        "width": 930.0800170898438,
+        "bends": 42,
+        "length": 8723.430274963379,
+        "height": 682,
+        "ms": 2.0018749999999272
+      },
+      "after": {
+        "crossings": 7,
+        "width": 930.0800170898438,
+        "bends": 42,
+        "length": 8723.430274963379,
+        "height": 682,
+        "ms": 2.104458999999679
+      }
+    },
+    "blind/2348611283": {
+      "nodes": 48,
+      "edges": 64,
+      "before": {
+        "crossings": 58,
+        "width": 1500.8800048828125,
+        "bends": 118,
+        "length": 25759.389625549316,
+        "height": 1152,
+        "ms": 7.170708000000104
+      },
+      "after": {
+        "crossings": 58,
+        "width": 1500.8800048828125,
+        "bends": 112,
+        "length": 25613.64963531494,
+        "height": 1152,
+        "ms": 7.727208000000246
+      }
+    },
+    "blind/2348642404": {
+      "nodes": 72,
+      "edges": 101,
+      "before": {
+        "crossings": 143,
+        "width": 2824.679931640625,
+        "bends": 202,
+        "length": 58764.809721946716,
+        "height": 1186,
+        "ms": 14.050040999999965
+      },
+      "after": {
+        "crossings": 141,
+        "width": 2799,
+        "bends": 194,
+        "length": 50948.766204833984,
+        "height": 1186,
+        "ms": 16.46312500000022
+      }
+    },
+    "blind/2348673525": {
+      "nodes": 96,
+      "edges": 139,
+      "before": {
+        "crossings": 206,
+        "width": 5745.5,
+        "bends": 194,
+        "length": 116440.17779541016,
+        "height": 1568,
+        "ms": 21.56583300000011
+      },
+      "after": {
+        "crossings": 199,
+        "width": 5745.5,
+        "bends": 190,
+        "length": 113417.81741333008,
+        "height": 1568,
+        "ms": 22.694040999999743
+      }
+    },
+    "blind/2348704646": {
+      "nodes": 128,
+      "edges": 190,
+      "before": {
+        "crossings": 611,
+        "width": 5129.56005859375,
+        "bends": 418,
+        "length": 213554.21626377106,
+        "height": 1501,
+        "ms": 31.375625000000582
+      },
+      "after": {
+        "crossings": 608,
+        "width": 5129.56005859375,
+        "bends": 404,
+        "length": 210130.69648742676,
+        "height": 1501,
+        "ms": 34.363124999999854
+      }
+    },
+    "blind/2348735767": {
+      "nodes": 24,
+      "edges": 30,
+      "before": {
+        "crossings": 15,
+        "width": 1419.6800537109375,
+        "bends": 44,
+        "length": 10405.620330810547,
+        "height": 653,
+        "ms": 2.1765000000004875
+      },
+      "after": {
+        "crossings": 15,
+        "width": 1410,
+        "bends": 40,
+        "length": 8939.690856933594,
+        "height": 653,
+        "ms": 2.49316699999963
+      }
+    },
+    "blind/2348766888": {
+      "nodes": 48,
+      "edges": 68,
+      "before": {
+        "crossings": 43,
+        "width": 1681.199951171875,
+        "bends": 116,
+        "length": 29025.30991268158,
+        "height": 1159,
+        "ms": 8.098916999999346
+      },
+      "after": {
+        "crossings": 43,
+        "width": 1681.199951171875,
+        "bends": 112,
+        "length": 29009.30991268158,
+        "height": 1159,
+        "ms": 8.863250000000335
+      }
+    },
+    "blind/2348798009": {
+      "nodes": 72,
+      "edges": 105,
+      "before": {
+        "crossings": 147,
+        "width": 3856.5,
+        "bends": 148,
+        "length": 63846.88049316406,
+        "height": 1230,
+        "ms": 15.591167000000496
+      },
+      "after": {
+        "crossings": 147,
+        "width": 3856.5,
+        "bends": 140,
+        "length": 63424.24035644531,
+        "height": 1230,
+        "ms": 16.08720799999992
+      }
+    },
+    "blind/2348829130": {
+      "nodes": 96,
+      "edges": 142,
+      "before": {
+        "crossings": 252,
+        "width": 5425,
+        "bends": 204,
+        "length": 129492.50155639648,
+        "height": 1799,
+        "ms": 24.0321670000003
+      },
+      "after": {
+        "crossings": 252,
+        "width": 5425,
+        "bends": 202,
+        "length": 129468.9216003418,
+        "height": 1799,
+        "ms": 25.995750000000044
+      }
+    },
+    "blind/2348860251": {
+      "nodes": 128,
+      "edges": 185,
+      "before": {
+        "crossings": 442,
+        "width": 8814,
+        "bends": 266,
+        "length": 224183.36630249023,
+        "height": 1937,
+        "ms": 32.207000000000335
+      },
+      "after": {
+        "crossings": 440,
+        "width": 8814,
+        "bends": 262,
+        "length": 216588.20614624023,
+        "height": 1937,
+        "ms": 33.548125000000255
+      }
+    },
+    "blind/2348891372": {
+      "nodes": 24,
+      "edges": 35,
+      "before": {
+        "crossings": 17,
+        "width": 899.5599975585938,
+        "bends": 60,
+        "length": 10897.739963531494,
+        "height": 897,
+        "ms": 2.801582999999482
+      },
+      "after": {
+        "crossings": 17,
+        "width": 899.5599975585938,
+        "bends": 52,
+        "length": 10466.169940948486,
+        "height": 897,
+        "ms": 3.428125000000364
+      }
+    },
+    "blind/2348922493": {
+      "nodes": 48,
+      "edges": 66,
+      "before": {
+        "crossings": 48,
+        "width": 3032,
+        "bends": 72,
+        "length": 29317.4402923584,
+        "height": 965,
+        "ms": 7.1234170000007
+      },
+      "after": {
+        "crossings": 48,
+        "width": 3032,
+        "bends": 70,
+        "length": 29317.4402923584,
+        "height": 965,
+        "ms": 7.52508300000045
+      }
+    },
+    "blind/2348953614": {
+      "nodes": 72,
+      "edges": 105,
+      "before": {
+        "crossings": 111,
+        "width": 3502.5,
+        "bends": 132,
+        "length": 60376.140045166016,
+        "height": 1627,
+        "ms": 15.858666999999514
+      },
+      "after": {
+        "crossings": 111,
+        "width": 3502.5,
+        "bends": 130,
+        "length": 60366.140045166016,
+        "height": 1627,
+        "ms": 16.985250000000633
+      }
+    },
+    "blind/2348984735": {
+      "nodes": 96,
+      "edges": 137,
+      "before": {
+        "crossings": 237,
+        "width": 5415,
+        "bends": 180,
+        "length": 109439.84098052979,
+        "height": 1722,
+        "ms": 21.19695800000045
+      },
+      "after": {
+        "crossings": 237,
+        "width": 5415,
+        "bends": 176,
+        "length": 109439.84098052979,
+        "height": 1722,
+        "ms": 23.25445900000068
+      }
+    },
+    "blind/2349015856": {
+      "nodes": 128,
+      "edges": 179,
+      "before": {
+        "crossings": 453,
+        "width": 8076,
+        "bends": 240,
+        "length": 191463.44180297852,
+        "height": 1635,
+        "ms": 28.357582999999977
+      },
+      "after": {
+        "crossings": 453,
+        "width": 8076,
+        "bends": 234,
+        "length": 190931.96157836914,
+        "height": 1635,
+        "ms": 30.15662499999962
+      }
+    },
+    "blind/2349046977": {
+      "nodes": 24,
+      "edges": 32,
+      "before": {
+        "crossings": 6,
+        "width": 1093,
+        "bends": 42,
+        "length": 8672.320053100586,
+        "height": 904,
+        "ms": 2.474124999999731
+      },
+      "after": {
+        "crossings": 6,
+        "width": 1093,
+        "bends": 38,
+        "length": 8672.320053100586,
+        "height": 904,
+        "ms": 2.6568340000003445
+      }
+    },
+    "blind/2349078098": {
+      "nodes": 48,
+      "edges": 69,
+      "before": {
+        "crossings": 54,
+        "width": 3445.760009765625,
+        "bends": 84,
+        "length": 32585.57985687256,
+        "height": 1031,
+        "ms": 8.437417000000096
+      },
+      "after": {
+        "crossings": 54,
+        "width": 3445.760009765625,
+        "bends": 84,
+        "length": 32585.57985687256,
+        "height": 1031,
+        "ms": 8.859209000000192
+      }
+    },
+    "blind/2349109219": {
+      "nodes": 72,
+      "edges": 103,
+      "before": {
+        "crossings": 145,
+        "width": 4634.5,
+        "bends": 148,
+        "length": 98365.16021728516,
+        "height": 1586,
+        "ms": 16.912457999999788
+      },
+      "after": {
+        "crossings": 145,
+        "width": 4634.5,
+        "bends": 138,
+        "length": 98361.16021728516,
+        "height": 1586,
+        "ms": 17.74437500000022
+      }
+    },
+    "blind/2349140340": {
+      "nodes": 96,
+      "edges": 147,
+      "before": {
+        "crossings": 314,
+        "width": 6242,
+        "bends": 228,
+        "length": 148878.32080078125,
+        "height": 1351,
+        "ms": 23.522750000000087
+      },
+      "after": {
+        "crossings": 311,
+        "width": 6242,
+        "bends": 218,
+        "length": 148868.32080078125,
+        "height": 1351,
+        "ms": 24.814667000000554
+      }
+    },
+    "blind/2349171461": {
+      "nodes": 128,
+      "edges": 181,
+      "before": {
+        "crossings": 367,
+        "width": 7683,
+        "bends": 240,
+        "length": 175872.14126586914,
+        "height": 1720,
+        "ms": 31.716667000000598
+      },
+      "after": {
+        "crossings": 367,
+        "width": 7683,
+        "bends": 236,
+        "length": 175872.14126586914,
+        "height": 1720,
+        "ms": 33.30266699999993
+      }
+    },
+    "blind/2349202582": {
+      "nodes": 24,
+      "edges": 33,
+      "before": {
+        "crossings": 8,
+        "width": 1000.3200073242188,
+        "bends": 54,
+        "length": 11386.500039100647,
+        "height": 697,
+        "ms": 2.9868749999996
+      },
+      "after": {
+        "crossings": 8,
+        "width": 1000.3200073242188,
+        "bends": 52,
+        "length": 11386.500039100647,
+        "height": 697,
+        "ms": 3.2534999999998035
+      }
+    },
+    "blind/2349233703": {
+      "nodes": 48,
+      "edges": 68,
+      "before": {
+        "crossings": 79,
+        "width": 2289.800048828125,
+        "bends": 118,
+        "length": 31599.060119628906,
+        "height": 871,
+        "ms": 8.096167000000605
+      },
+      "after": {
+        "crossings": 79,
+        "width": 2289.800048828125,
+        "bends": 114,
+        "length": 31312.100128173828,
+        "height": 871,
+        "ms": 8.81304100000034
+      }
+    },
+    "blind/2349264824": {
+      "nodes": 72,
+      "edges": 101,
+      "before": {
+        "crossings": 140,
+        "width": 2754.239990234375,
+        "bends": 192,
+        "length": 54571.77877044678,
+        "height": 1142,
+        "ms": 14.551542000000154
+      },
+      "after": {
+        "crossings": 140,
+        "width": 2754.239990234375,
+        "bends": 188,
+        "length": 54555.77877044678,
+        "height": 1142,
+        "ms": 16.404708000000028
+      }
+    },
+    "blind/2349295945": {
+      "nodes": 96,
+      "edges": 138,
+      "before": {
+        "crossings": 160,
+        "width": 6179,
+        "bends": 184,
+        "length": 110468.5168762207,
+        "height": 1514,
+        "ms": 20.985749999999825
+      },
+      "after": {
+        "crossings": 160,
+        "width": 6179,
+        "bends": 182,
+        "length": 110468.5168762207,
+        "height": 1514,
+        "ms": 22.202957999999853
+      }
+    },
+    "blind/2349327066": {
+      "nodes": 128,
+      "edges": 189,
+      "before": {
+        "crossings": 482,
+        "width": 8019.5,
+        "bends": 266,
+        "length": 204815.4620513916,
+        "height": 1994,
+        "ms": 31.717125000000124
+      },
+      "after": {
+        "crossings": 482,
+        "width": 8019.5,
+        "bends": 260,
+        "length": 204743.4620513916,
+        "height": 1994,
+        "ms": 33.843041999999514
+      }
+    },
+    "new-dense/1672214295": {
+      "nodes": 27,
+      "edges": 66,
+      "before": {
+        "crossings": 55,
+        "width": 737,
+        "bends": 96,
+        "length": 15221.059646606445,
+        "height": 971,
+        "ms": 3.064292000000023
+      },
+      "after": {
+        "crossings": 55,
+        "width": 737,
+        "bends": 94,
+        "length": 15211.059646606445,
+        "height": 971,
+        "ms": 3.641958000000159
+      }
+    },
+    "new-dense/1673003516": {
+      "nodes": 32,
+      "edges": 79,
+      "before": {
+        "crossings": 113,
+        "width": 846.4000244140625,
+        "bends": 134,
+        "length": 23096.479583740234,
+        "height": 1108,
+        "ms": 4.560082999999395
+      },
+      "after": {
+        "crossings": 113,
+        "width": 846.4000244140625,
+        "bends": 130,
+        "length": 23027.85955810547,
+        "height": 1108,
+        "ms": 5.233374999999796
+      }
+    },
+    "new-dense/1673792737": {
+      "nodes": 37,
+      "edges": 90,
+      "before": {
+        "crossings": 122,
+        "width": 936.6799926757812,
+        "bends": 154,
+        "length": 27633.54983139038,
+        "height": 1040,
+        "ms": 5.327957999999853
+      },
+      "after": {
+        "crossings": 122,
+        "width": 936.6799926757812,
+        "bends": 150,
+        "length": 27621.54983139038,
+        "height": 1040,
+        "ms": 5.7777500000001965
+      }
+    },
+    "new-dense/1674581958": {
+      "nodes": 42,
+      "edges": 104,
+      "before": {
+        "crossings": 181,
+        "width": 1077.280029296875,
+        "bends": 170,
+        "length": 33551.99489402771,
+        "height": 1177,
+        "ms": 5.686957999999322
+      },
+      "after": {
+        "crossings": 181,
+        "width": 1077.280029296875,
+        "bends": 168,
+        "length": 33541.99489402771,
+        "height": 1177,
+        "ms": 6.665208000000348
+      }
+    },
+    "new-dense/1675371179": {
+      "nodes": 27,
+      "edges": 63,
+      "before": {
+        "crossings": 45,
+        "width": 826,
+        "bends": 80,
+        "length": 13984.969612121582,
+        "height": 885,
+        "ms": 3.130707999999686
+      },
+      "after": {
+        "crossings": 45,
+        "width": 826,
+        "bends": 80,
+        "length": 13984.969612121582,
+        "height": 885,
+        "ms": 3.3505000000004657
+      }
+    },
+    "new-dense/1676160400": {
+      "nodes": 32,
+      "edges": 78,
+      "before": {
+        "crossings": 92,
+        "width": 880.0399780273438,
+        "bends": 114,
+        "length": 21187.1591796875,
+        "height": 973,
+        "ms": 3.8059999999995853
+      },
+      "after": {
+        "crossings": 91,
+        "width": 873,
+        "bends": 112,
+        "length": 19333.091415405273,
+        "height": 973,
+        "ms": 4.666416999999456
+      }
+    },
+    "new-dense/1676949621": {
+      "nodes": 37,
+      "edges": 93,
+      "before": {
+        "crossings": 127,
+        "width": 1102.280029296875,
+        "bends": 136,
+        "length": 28330.320638656616,
+        "height": 1038,
+        "ms": 5.062832999999955
+      },
+      "after": {
+        "crossings": 127,
+        "width": 1102.280029296875,
+        "bends": 136,
+        "length": 28330.320638656616,
+        "height": 1038,
+        "ms": 5.141875000000255
+      }
+    },
+    "new-dense/1677738842": {
+      "nodes": 42,
+      "edges": 108,
+      "before": {
+        "crossings": 228,
+        "width": 1186.9599609375,
+        "bends": 204,
+        "length": 41321.5694732666,
+        "height": 1063,
+        "ms": 6.330291999999645
+      },
+      "after": {
+        "crossings": 228,
+        "width": 1178,
+        "bends": 186,
+        "length": 35238.375244140625,
+        "height": 1063,
+        "ms": 8.058750000000146
+      }
+    },
+    "new-dense/1678528063": {
+      "nodes": 27,
+      "edges": 64,
+      "before": {
+        "crossings": 54,
+        "width": 687.760009765625,
+        "bends": 110,
+        "length": 15391.999953269958,
+        "height": 1076,
+        "ms": 3.2087499999997817
+      },
+      "after": {
+        "crossings": 54,
+        "width": 687.760009765625,
+        "bends": 102,
+        "length": 15356.079957962036,
+        "height": 1076,
+        "ms": 3.503291999999419
+      }
+    },
+    "new-dense/1679317284": {
+      "nodes": 32,
+      "edges": 80,
+      "before": {
+        "crossings": 89,
+        "width": 1450.739990234375,
+        "bends": 112,
+        "length": 30639.319702148438,
+        "height": 959,
+        "ms": 3.893750000000182
+      },
+      "after": {
+        "crossings": 89,
+        "width": 1450.739990234375,
+        "bends": 112,
+        "length": 30639.319702148438,
+        "height": 959,
+        "ms": 4.192208000000392
+      }
+    },
+    "new-dense/1680106505": {
+      "nodes": 37,
+      "edges": 89,
+      "before": {
+        "crossings": 107,
+        "width": 1069.0400390625,
+        "bends": 134,
+        "length": 25802.80020713806,
+        "height": 975,
+        "ms": 4.6904169999997976
+      },
+      "after": {
+        "crossings": 107,
+        "width": 1069.0400390625,
+        "bends": 128,
+        "length": 23688.636016845703,
+        "height": 975,
+        "ms": 5.516708000000108
+      }
+    },
+    "new-dense/1680895726": {
+      "nodes": 42,
+      "edges": 113,
+      "before": {
+        "crossings": 234,
+        "width": 1218.0400390625,
+        "bends": 200,
+        "length": 45201.999519348145,
+        "height": 1131,
+        "ms": 6.14233299999978
+      },
+      "after": {
+        "crossings": 234,
+        "width": 1218.0400390625,
+        "bends": 198,
+        "length": 40729.02440071106,
+        "height": 1131,
+        "ms": 7.5479999999997744
+      }
+    },
+    "new-dense/1681684947": {
+      "nodes": 27,
+      "edges": 68,
+      "before": {
+        "crossings": 74,
+        "width": 683.719970703125,
+        "bends": 108,
+        "length": 17084.259799957275,
+        "height": 981,
+        "ms": 3.5649590000002718
+      },
+      "after": {
+        "crossings": 74,
+        "width": 683.719970703125,
+        "bends": 106,
+        "length": 17072.25980091095,
+        "height": 981,
+        "ms": 3.9085830000003625
+      }
+    },
+    "new-dense/1682474168": {
+      "nodes": 32,
+      "edges": 80,
+      "before": {
+        "crossings": 107,
+        "width": 939.7999877929688,
+        "bends": 134,
+        "length": 23635.629640579224,
+        "height": 927,
+        "ms": 4.1738750000004075
+      },
+      "after": {
+        "crossings": 107,
+        "width": 939.7999877929688,
+        "bends": 132,
+        "length": 23635.629640579224,
+        "height": 927,
+        "ms": 4.865625000000364
+      }
+    },
+    "new-dense/1683263389": {
+      "nodes": 37,
+      "edges": 95,
+      "before": {
+        "crossings": 142,
+        "width": 941.9600219726562,
+        "bends": 168,
+        "length": 29233.739609718323,
+        "height": 1052,
+        "ms": 5.887749999999869
+      },
+      "after": {
+        "crossings": 142,
+        "width": 941.9600219726562,
+        "bends": 166,
+        "length": 29221.73961162567,
+        "height": 1052,
+        "ms": 6.3026669999999285
+      }
+    },
+    "new-dense/1684052610": {
+      "nodes": 42,
+      "edges": 113,
+      "before": {
+        "crossings": 235,
+        "width": 1119.4000244140625,
+        "bends": 200,
+        "length": 40590.099365234375,
+        "height": 1154,
+        "ms": 6.49054200000046
+      },
+      "after": {
+        "crossings": 235,
+        "width": 1108.3199462890625,
+        "bends": 194,
+        "length": 37418.05257034302,
+        "height": 1154,
+        "ms": 7.875875000000633
+      }
+    },
+    "new-dense/1684841831": {
+      "nodes": 27,
+      "edges": 59,
+      "before": {
+        "crossings": 30,
+        "width": 763.5599975585938,
+        "bends": 74,
+        "length": 11535.350051879883,
+        "height": 836,
+        "ms": 2.3879580000002534
+      },
+      "after": {
+        "crossings": 30,
+        "width": 763.5599975585938,
+        "bends": 74,
+        "length": 11535.350051879883,
+        "height": 836,
+        "ms": 2.67699999999968
+      }
+    },
+    "new-dense/1685631052": {
+      "nodes": 32,
+      "edges": 75,
+      "before": {
+        "crossings": 74,
+        "width": 928,
+        "bends": 114,
+        "length": 18967.839645385742,
+        "height": 915,
+        "ms": 3.988416999999572
+      },
+      "after": {
+        "crossings": 74,
+        "width": 928,
+        "bends": 114,
+        "length": 18967.839645385742,
+        "height": 915,
+        "ms": 4.309041999999863
+      }
+    },
+    "new-dense/1686420273": {
+      "nodes": 37,
+      "edges": 94,
+      "before": {
+        "crossings": 139,
+        "width": 1033.7999877929688,
+        "bends": 162,
+        "length": 31565.61961746216,
+        "height": 1138,
+        "ms": 5.609750000000531
+      },
+      "after": {
+        "crossings": 139,
+        "width": 1033.7999877929688,
+        "bends": 156,
+        "length": 31185.469623565674,
+        "height": 1138,
+        "ms": 6.537374999999884
+      }
+    },
+    "new-dense/1687209494": {
+      "nodes": 42,
+      "edges": 112,
+      "before": {
+        "crossings": 235,
+        "width": 1152.719970703125,
+        "bends": 192,
+        "length": 43573.579469680786,
+        "height": 1133,
+        "ms": 6.369249999999738
+      },
+      "after": {
+        "crossings": 235,
+        "width": 1146,
+        "bends": 186,
+        "length": 39842.66965484619,
+        "height": 1133,
+        "ms": 8.018874999999753
+      }
+    },
+    "new-dense/1687998715": {
+      "nodes": 27,
+      "edges": 63,
+      "before": {
+        "crossings": 62,
+        "width": 682.5599975585938,
+        "bends": 84,
+        "length": 14239.599872589111,
+        "height": 842,
+        "ms": 2.9424999999991996
+      },
+      "after": {
+        "crossings": 62,
+        "width": 682.5599975585938,
+        "bends": 84,
+        "length": 14239.599872589111,
+        "height": 842,
+        "ms": 3.0822500000003856
+      }
+    },
+    "new-dense/1688787936": {
+      "nodes": 32,
+      "edges": 72,
+      "before": {
+        "crossings": 66,
+        "width": 760.5999755859375,
+        "bends": 118,
+        "length": 18519.240158081055,
+        "height": 1078,
+        "ms": 3.5835839999999735
+      },
+      "after": {
+        "crossings": 66,
+        "width": 760.5999755859375,
+        "bends": 116,
+        "length": 18513.240158081055,
+        "height": 1078,
+        "ms": 4.185958000000028
+      }
+    },
+    "new-dense/1689577157": {
+      "nodes": 37,
+      "edges": 94,
+      "before": {
+        "crossings": 111,
+        "width": 982.2000122070312,
+        "bends": 152,
+        "length": 27989.93044567108,
+        "height": 1120,
+        "ms": 4.9073749999997744
+      },
+      "after": {
+        "crossings": 111,
+        "width": 973,
+        "bends": 134,
+        "length": 23786.964462280273,
+        "height": 1120,
+        "ms": 5.897874999999658
+      }
+    },
+    "new-dense/1690366378": {
+      "nodes": 42,
+      "edges": 105,
+      "before": {
+        "crossings": 169,
+        "width": 1114.0400390625,
+        "bends": 198,
+        "length": 38404.88009643555,
+        "height": 1054,
+        "ms": 6.134041999999681
+      },
+      "after": {
+        "crossings": 169,
+        "width": 1114.0400390625,
+        "bends": 196,
+        "length": 38361.60006713867,
+        "height": 1054,
+        "ms": 6.705707999999504
+      }
+    }
+  }
+}
