@@ -148,7 +148,12 @@ a:focus-visible,
   display: grid;
   gap: 4px;
 }
-.collection span {
+#all-cases {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+  white-space: nowrap;
   font: italic clamp(18px, 2vw, 30px) / 1.15 var(--serif);
 }
 .collection button {
@@ -288,7 +293,7 @@ summary:hover {
   color: #81530a;
 }
 .drawing {
-  height: clamp(204px, 40vh, 500px);
+  height: clamp(204px, 34vh, 460px);
   padding: 12px 0;
   display: grid;
   place-items: center;
@@ -329,8 +334,7 @@ summary:hover {
   font-size: 12px;
 }
 .details {
-  margin-bottom: 20px;
-  border-block: 1px solid var(--ink);
+  border: 0;
   font-size: 14px;
 }
 .details summary {
@@ -551,8 +555,7 @@ th:first-child {
   min-width: 0;
 }
 .catalog-bar,
-.catalog-tools,
-.reader-nav {
+.catalog-tools {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -656,14 +659,6 @@ th:first-child {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.reader-nav {
-  padding: 10px 0 0;
-  font: 12px var(--mono);
-  color: var(--red);
-}
-#case-link {
-  font-size: 10px;
-}
 .plate-name h2:focus {
   outline: none;
 }
@@ -734,5 +729,182 @@ th:first-child {
   .brand span,
   .brand i {
     display: none;
+  }
+}
+
+/* A single row of prints sits beneath the drawings, like the index of a folio. */
+#all-cases svg {
+  color: var(--red);
+  flex: none;
+}
+#case[aria-busy="true"] {
+  min-height: calc(clamp(204px, 34vh, 460px) + 139px);
+  display: grid;
+  place-content: center;
+  font: italic 17px var(--serif);
+  color: var(--muted);
+}
+.case-strip {
+  border-block: 1px solid var(--ink);
+  padding: 0 0 9px;
+}
+.strip-head,
+.strip-arrows,
+.reader-notes {
+  display: flex;
+  align-items: center;
+}
+.strip-head {
+  gap: 14px;
+  min-height: 46px;
+}
+.strip-head h3 {
+  font: 500 23px/1.1 var(--serif);
+  letter-spacing: -0.035em;
+}
+#back-to-cases {
+  color: var(--red);
+  font: 11px var(--mono);
+  padding: 7px 0;
+}
+.strip-arrows {
+  gap: 4px;
+  margin-left: auto;
+}
+.strip-arrows button,
+.pager .btn {
+  background: transparent;
+  border: 1px solid var(--rule);
+  min-width: 38px;
+  height: 32px;
+  font: 17px/1 system-ui;
+}
+.strip-arrows button:hover:not(:disabled),
+.pager .btn:hover:not(:disabled) {
+  background: #e9dfce;
+}
+.strip-arrows button:disabled,
+.pager .btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+#strip-track {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #ac9a83 transparent;
+  padding-bottom: 5px;
+}
+#strip-track a {
+  flex: 0 0 clamp(140px, 13vw, 192px);
+  min-width: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 5px;
+  row-gap: 3px;
+  align-items: baseline;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+}
+#strip-track a:focus-visible {
+  outline-offset: -2px;
+}
+.strip-print {
+  display: grid;
+  place-items: center;
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 54px;
+  background: #f0eadf;
+  border: 1px solid #d4cabc;
+  color: var(--muted);
+}
+.strip-print img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+#strip-track small {
+  font: italic 12px var(--serif);
+  color: var(--red);
+}
+.strip-title {
+  font: 14px/1.25 var(--serif);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#strip-track a:hover,
+#strip-track a[aria-current] {
+  text-decoration: none;
+  border-bottom-color: var(--red);
+}
+#strip-track a:hover .strip-print,
+#strip-track a[aria-current] .strip-print {
+  border-color: var(--red);
+  background: #ece2d1;
+}
+.reader-notes {
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 14px;
+}
+#case-details {
+  flex: 1;
+  min-width: 0;
+}
+#case-link {
+  padding: 10px 0;
+  color: var(--red);
+  font: 11px var(--mono);
+}
+@media (max-width: 660px) {
+  #all-cases {
+    gap: 5px;
+    font-size: 17px;
+    min-height: 28px;
+  }
+  #all-cases svg {
+    width: 12px;
+    height: 12px;
+  }
+  .heading {
+    gap: 4px;
+  }
+  .strip-head {
+    min-height: 48px;
+    gap: 9px;
+  }
+  .strip-head h3 {
+    font-size: 20px;
+  }
+  #strip-track {
+    gap: 8px;
+  }
+  #strip-track a {
+    flex-basis: 130px;
+  }
+  .strip-arrows button,
+  .pager .btn,
+  .expand {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  #case[aria-busy="true"] {
+    min-height: calc(2 * clamp(158px, 25vh, 250px) + 210px);
+  }
+}
+@media (max-width: 360px) {
+  .heading h1 {
+    font-size: 42px;
+  }
+  #all-cases {
+    font-size: 16px;
   }
 }

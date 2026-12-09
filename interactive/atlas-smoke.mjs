@@ -28,6 +28,7 @@ try {
   browser = await chromium.launch();
   const page = await browser.newPage({
     viewport: { width: 1120, height: 720 },
+    permissions: ["clipboard-read", "clipboard-write"],
   });
   const requests = [],
     errors = [];
@@ -38,7 +39,53 @@ try {
   await page.goto(url);
   const cards = page.locator("#contact-sheet [data-card]");
   const total = await page.locator("template[data-id]").count();
+  const strip = page.locator("#strip-track");
+  await page.locator("#case .compare").waitFor();
+  assert.equal(await page.locator("#case-catalog").isVisible(), false);
+  assert.equal(await page.locator("#case .drawing svg").count(), 2);
+  assert.equal(await strip.locator("a").count(), total);
+  assert.equal(
+    requests.length,
+    1,
+    "the landing page should load only the opening case",
+  );
+  await page.locator("#case-link").click();
+  assert.equal(
+    await page.evaluate(() => navigator.clipboard.readText()),
+    url + "#case=dag-hourglass-layers",
+  );
+
+  await strip.hover();
+  await page.mouse.wheel(0, 460);
+  await page.waitForFunction(
+    () => document.querySelector("#strip-track").scrollLeft > 0,
+  );
+  await page.locator("#strip-next").click();
+  assert.equal(
+    requests.length,
+    1,
+    "browsing previews must not load or switch drawings",
+  );
+  const pick = strip.locator('a[href="#case=cyclic-state-machine"]');
+  await pick.click();
+  await page.waitForFunction(
+    () =>
+      document.querySelector("#case-details code")?.textContent ===
+      "cyclic-state-machine",
+  );
+  assert.equal(await pick.getAttribute("aria-current"), "page");
+  await page.goBack();
+  await page.waitForFunction(
+    () =>
+      document.querySelector("#case-details code")?.textContent ===
+      "dag-hourglass-layers",
+  );
+  await page.locator("#all-cases").click();
+  await page.locator("#case-catalog").waitFor();
   assert.equal(await cards.count(), total);
+  requests.length = 0;
+  // A direct link to the full index still does not fetch a drawing.
+  await page.reload();
   assert.equal(
     requests.length,
     0,
@@ -137,12 +184,18 @@ try {
   await page.locator("#case .compare").waitFor();
   release();
   await (await response).finished();
-  assert.equal(await page.locator("#case .info code").textContent(), nextId);
+  assert.equal(
+    await page.locator("#case-details .info code").textContent(),
+    nextId,
+  );
   await page.unroute(target);
 
   await page.reload();
   await page.locator("#case .compare").waitFor();
-  assert.equal(await page.locator("#case .info code").textContent(), nextId);
+  assert.equal(
+    await page.locator("#case-details .info code").textContent(),
+    nextId,
+  );
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(url + "#family=fixed-ports");
   await page.waitForFunction(
@@ -168,15 +221,35 @@ try {
   assert.ok(
     (await page.locator("#case").textContent()).includes("No reference"),
   );
+  await page.goto(url + "#family=fixed-ports");
+  await cards.first().click();
+  await page.locator("#case .compare").waitFor();
+  assert.equal(await strip.locator("a").count(), familyCount);
+  await page.locator("#back-to-cases").click();
+  await page.locator("#case-catalog").waitFor();
+  assert.equal(await cards.count(), familyCount);
+  await page.locator("#all-cases").click();
+  await page.waitForFunction(
+    (n) => document.querySelectorAll("[data-card]").length === n,
+    total,
+  );
+  await page.goto(url);
+  await page.locator("#case .compare").waitFor();
+  assert.equal(await strip.locator("a").count(), total);
+  assert.ok(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  );
   const offline = new URL("../reports/gallery.html", import.meta.url);
-  await page.goto(offline.href + "#case=" + hourglass);
+  await page.goto(offline.href);
   await page.locator("#case .compare").waitFor();
   assert.equal(await page.locator("template[data-src]").count(), 0);
   assert.deepEqual(errors, []);
   console.log(
     "Atlas navigation verified: " +
       total +
-      " thumbnails, on-demand plates, return position, deep links, offline mode and mobile grid.",
+      " cases, comparison-first landing, scrollable previews, on-demand plates, return position, deep links, offline and mobile views.",
   );
 } finally {
   await browser?.close();

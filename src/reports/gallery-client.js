@@ -28,11 +28,92 @@
       p.setAttribute("d", bridges ? p.dataset.bridgeD : p.dataset.plainD);
     $("bridges-toggle").setAttribute("aria-pressed", String(bridges));
   }
+  // The strip reuses the index prints. Scrolling it never requests a drawing.
+  const track = $("strip-track");
+  const previews = new Map(
+    cases.map((t, i) => {
+      const link = document.createElement("a");
+      link.href = caseHash(t);
+      link.title = t.dataset.title;
+      link.tabIndex = -1;
+      const thumb = document.createElement("span");
+      thumb.className = "strip-print";
+      const img = cards.get(t.dataset.id).querySelector("img");
+      if (img) thumb.append(img.cloneNode(false));
+      else thumb.textContent = "∅";
+      const number = document.createElement("small");
+      number.textContent = String(i + 1).padStart(2, "0");
+      const title = document.createElement("span");
+      title.className = "strip-title";
+      title.textContent = t.dataset.title;
+      link.append(thumb, number, title);
+      return [t, link];
+    }),
+  );
+  function stripEdges() {
+    $("strip-prev").disabled = track.scrollLeft <= 1;
+    $("strip-next").disabled =
+      track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
+  }
+  track.addEventListener("scroll", stripEdges, { passive: true });
+  new ResizeObserver(stripEdges).observe(track);
+  for (const [button, direction] of [
+    ["strip-prev", -1],
+    ["strip-next", 1],
+  ]) {
+    $(button).onclick = () =>
+      track.scrollBy({
+        left: direction * Math.max(120, track.clientWidth * 0.86),
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "instant"
+          : "smooth",
+      });
+  }
+  track.addEventListener(
+    "wheel",
+    (e) => {
+      if (
+        e.ctrlKey ||
+        e.metaKey ||
+        e.shiftKey ||
+        Math.abs(e.deltaX) >= Math.abs(e.deltaY)
+      )
+        return;
+      const atEnd =
+        e.deltaY > 0 ? $("strip-next").disabled : $("strip-prev").disabled;
+      if (atEnd) return; // At either end, let the page scroll normally.
+      const unit =
+        e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? track.clientWidth : 1;
+      track.scrollLeft += e.deltaY * unit;
+      e.preventDefault();
+    },
+    { passive: false },
+  );
+  let marked;
+  function markPreview(t) {
+    const old = marked;
+    if (old) {
+      old.removeAttribute("aria-current");
+      old.tabIndex = -1;
+    }
+    const active = previews.get(t);
+    marked = active;
+    active.setAttribute("aria-current", "page");
+    active.tabIndex = 0;
+    // Keep the selected preview in view without moving the page vertically.
+    const box = active.getBoundingClientRect(),
+      rail = track.getBoundingClientRect();
+    if (box.right > rail.right) track.scrollLeft += box.right - rail.right;
+    else if (box.left < rail.left) track.scrollLeft += box.left - rail.left;
+    stripEdges();
+  }
   let renderTicket = 0;
   async function show(t) {
     const ticket = ++renderTicket;
     current = t;
+    $("case").setAttribute("aria-busy", "true");
     $("case").replaceChildren();
+    $("case-details").replaceChildren();
 
     const i = visible.indexOf(t);
     $("index").textContent = i + 1 + " / " + visible.length;
@@ -41,14 +122,18 @@
     $("plate-number").textContent = t
       ? String(cases.indexOf(t) + 1).padStart(2, "0")
       : "—";
-    $("plate-category").textContent = (
-      t?.dataset.category ?? "Collection"
-    ).replaceAll("-", " / ");
+    $("plate-category").textContent = t
+      ? families.get(t.dataset.category).querySelector("span").textContent
+      : "Collection";
     $("plate-title").textContent = t?.dataset.title ?? "No matching cases";
     if (!t) return;
     $("case-link").textContent = "Copy case link";
     $("back-to-cases").href = homeHash();
-    $("back-to-cases").textContent = "← " + $("family-title").textContent;
+    $("back-to-cases").textContent =
+      visible.length < cases.length
+        ? "Filtered index · " + visible.length + " ↗"
+        : "Full index ↗";
+    markPreview(t);
     if (t.dataset.src && !t.content.firstElementChild) {
       $("case").textContent = "Loading drawing…";
       try {
@@ -63,6 +148,7 @@
         }
       } catch {
         if (ticket !== renderTicket || current !== t) return;
+        $("case").removeAttribute("aria-busy");
         const retry = document.createElement("button");
         retry.className = "btn";
         retry.textContent = "Retry";
@@ -71,7 +157,11 @@
         return;
       }
     }
-    $("case").replaceChildren(t.content.cloneNode(true));
+    $("case").removeAttribute("aria-busy");
+    const drawing = t.content.cloneNode(true);
+    const details = drawing.querySelector(".details");
+    if (details) $("case-details").append(details);
+    $("case").replaceChildren(drawing);
     const svg = [...$("case").querySelectorAll(".drawing svg")];
     if (svg.length === 2) {
       const boxes = svg.map((s) => s.viewBox.baseVal);
@@ -116,6 +206,7 @@
     $("contact-sheet").replaceChildren(
       ...visible.map((t) => cards.get(t.dataset.id)),
     );
+    track.replaceChildren(...visible.map((t) => previews.get(t)));
     $("matches").textContent =
       visible.length + " of " + cases.length + " cases";
     $("empty").hidden = !!visible.length;
@@ -131,10 +222,13 @@
   }
   function route(initial = false) {
     const params = new URLSearchParams(location.hash.slice(1));
-    const t = cases.find((t) => t.dataset.id === params.get("case"));
+    const t = location.hash
+      ? cases.find((t) => t.dataset.id === params.get("case"))
+      : cases[0];
     const wasReading = !$("reader").hidden;
     if (t) {
-      if (!wasReading) catalogY = window.scrollY;
+      const fromStrip = track.contains(document.activeElement);
+      if (!initial && !wasReading) catalogY = window.scrollY;
       // A direct link or browser history can point outside the current filters.
       if (!visible.includes(t)) {
         family = "all";
@@ -146,8 +240,14 @@
       $("reader").hidden = false;
       show(t);
       if (!initial) {
-        window.scrollTo(0, 0);
-        $("plate-title").focus({ preventScroll: true });
+        if (!wasReading) {
+          window.scrollTo(0, 0);
+          $("plate-title").focus({ preventScroll: true });
+        } else {
+          if (fromStrip) previews.get(t).focus({ preventScroll: true });
+          if ($("plate-title").getBoundingClientRect().bottom < 0)
+            $("reader").scrollIntoView({ block: "start" });
+        }
       }
     } else {
       const requested = params.get("family");
@@ -156,11 +256,13 @@
       $("reader").hidden = true;
       $("case-catalog").hidden = false;
       $("case").replaceChildren();
+      $("case-details").replaceChildren();
       current = null;
       filter();
       if (wasReading) {
         window.scrollTo(0, catalogY);
         if (lastCard?.isConnected) lastCard.focus({ preventScroll: true });
+        else $("family-title").focus({ preventScroll: true });
       } else if (
         previousFamily !== family &&
         $("case-catalog").getBoundingClientRect().top < 0
@@ -172,6 +274,18 @@
   $("search").oninput = filter;
   $("sort").onchange = filter;
   $("filter").onchange = filter;
+  $("all-cases").addEventListener("click", (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0)
+      return;
+    family = "all";
+    $("search").value = "";
+    $("filter").value = "all";
+    $("sort").value = "collection";
+    catalogY = 0;
+    lastCard = null;
+    filter();
+    if (location.hash === "#catalog") window.scrollTo(0, 0);
+  });
   $("contact-sheet").addEventListener("click", (e) => {
     const link = e.target.closest("[data-card]");
     if (link) lastCard = link;
@@ -193,7 +307,10 @@
       e.target.closest("input,select,textarea,summary")
     )
       return;
-    if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+    if (track.contains(e.target) && (e.key === "Home" || e.key === "End")) {
+      e.preventDefault();
+      location.hash = caseHash(e.key === "Home" ? visible[0] : visible.at(-1));
+    } else if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
       e.preventDefault();
       turn(e.key === "ArrowLeft" ? -1 : 1);
     }
@@ -211,12 +328,14 @@
     else filter();
   };
   $("case-link").onclick = async () => {
+    const url = new URL(location.href);
+    url.hash = caseHash(current);
     try {
-      await navigator.clipboard.writeText(location.href);
+      await navigator.clipboard.writeText(url.href);
       $("case-link").textContent = "Copied ✓";
     } catch {
       // Local files and some browser settings can disable clipboard access.
-      window.prompt("Copy this case URL", location.href);
+      window.prompt("Copy this case URL", url.href);
     }
   };
   $("run").onclick = () => $("run-dialog").showModal();

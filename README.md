@@ -21,7 +21,7 @@ pnpm verify:all
 pnpm bench:dag --bends --check --json reports/bends.json --svg reports/bends.svg
 ```
 
-The [Atlas](https://sigma-2026.github.io/orthel-bench/) opens with 75 thumbnails in 11 collections. Scroll through the sheet, pick a family such as [ports & handles](https://sigma-2026.github.io/orthel-bench/#family=fixed-ports), or search by title or case ID. Click a card to load its drawings; when a reference exists, both use the same scale. Share a case link, page through the filtered set, or return to your place on the sheet.
+The [Atlas](https://sigma-2026.github.io/orthel-bench/) opens on the hourglass DAG, with the two engines drawn at the same scale. Under the drawings, scroll the previews with a mouse wheel or swipe them on a phone; select a thumbnail to change the comparison. For a particular graph, open [All 75 cases](https://sigma-2026.github.io/orthel-bench/#catalog) to search or browse 11 collections, such as [ports & handles](https://sigma-2026.github.io/orthel-bench/#family=fixed-ports). Paging follows the current filter, and returning to the index keeps your place.
 
 To review a run offline, open `reports/gallery.html`: it embeds the drawings and needs no server. Case details list individual warnings; Run summary and `reports/summary.md` cover the whole run.
 
