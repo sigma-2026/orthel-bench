@@ -27,8 +27,8 @@ export function comparisonSvg(before, after, row, highlight = false) {
             e.points.map((p) => p.x + "," + p.y).join(" ") +
             '" fill="none" stroke="' +
             (highlight && improved.has(e.id)
-              ? '#af442f" stroke-width="5'
-              : '#718576" stroke-width="2.1') +
+              ? '#a53b2c" stroke-width="5'
+              : '#87796a" stroke-width="2.1') +
             '" />',
         )
         .join("") +
@@ -45,7 +45,7 @@ export function comparisonSvg(before, after, row, highlight = false) {
             n.height +
             '" rx="5" fill="' +
             color +
-            '" stroke="#718472" stroke-width="2"/><text x="' +
+            '" stroke="#756d63" stroke-width="2"/><text x="' +
             (n.x + n.width / 2) +
             '" y="' +
             (n.y + n.height / 2) +
@@ -81,13 +81,13 @@ export function comparisonSvg(before, after, row, highlight = false) {
     w +
     '" height="' +
     h +
-    '"><title>Ordinary DAG at identical scale: previous and current orthel</title><rect width="100%" height="100%" fill="#fff"/><g font-family="system-ui,sans-serif" fill="#20382e"><text x="' +
+    '"><title>Ordinary DAG at identical scale: previous and current orthel</title><rect width="100%" height="100%" fill="#fff"/><g font-family="system-ui,sans-serif" fill="#26211f"><text x="' +
     margin +
     '" y="35" font-size="25" font-weight="700">Ordinary DAG · same scale</text><path d="M640 60 V' +
     (h - 35) +
-    '" stroke="#cbd5ca"/>' +
-    panelSvg(before, row.before, margin, "Previous", "#eff1ee") +
-    panelSvg(after, row.after, 660, "Current", "#dfeebf") +
+    '" stroke="#c4b9a8"/>' +
+    panelSvg(before, row.before, margin, "Previous", "#e4e2df") +
+    panelSvg(after, row.after, 660, "Current", "#efdfc5") +
     '<text x="' +
     margin +
     '" y="' +

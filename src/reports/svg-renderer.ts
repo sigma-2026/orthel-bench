@@ -15,7 +15,7 @@ function esc(s: string): string {
 
 export interface SvgRenderOptions {
   /**
-   * "engine" uses green for orthel and slate for the reference (great for human gallery).
+   * "engine" uses warm and cool ink for the labeled report plates.
    * "blind" uses 100% identical neutral styling for all engines (mandatory for unbiased VLM A/B tests).
    */
   theme?: "engine" | "blind";
@@ -97,9 +97,9 @@ function renderInnerElements(
 
   const isNeutral = theme === "blind";
   const isOrthel = layout.engine !== "elkjs";
-  const accentStroke = isNeutral ? "#334155" : isOrthel ? "#536e59" : "#596774";
-  const nodeFill = isNeutral ? "#f1f5f9" : isOrthel ? "#eaf2df" : "#eef1f3";
-  const nodeBorder = isNeutral ? "#475569" : isOrthel ? "#91a58b" : "#96a1aa";
+  const accentStroke = isNeutral ? "#334155" : isOrthel ? "#695445" : "#4d5362";
+  const nodeFill = isNeutral ? "#f1f5f9" : isOrthel ? "#eee2c8" : "#e8e8ec";
+  const nodeBorder = isNeutral ? "#475569" : isOrthel ? "#8a7560" : "#797e89";
 
   const markerId = `${opts.markerPrefix ?? "arr"}_${isNeutral ? "neutral" : layout.engine}_${layout.nodes.length}_${layout.edges.length}`;
 
@@ -108,9 +108,9 @@ function renderInnerElements(
     `<defs><marker id="${markerId}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="${accentStroke}" /></marker></defs>`,
   );
 
-  // Clean white background
+  // Opaque paper for exported figures; preserve the neutral blind-review background.
   parts.push(
-    `<rect x="${bounds.minX.toFixed(1)}" y="${bounds.minY.toFixed(1)}" width="${bounds.vbW.toFixed(1)}" height="${bounds.vbH.toFixed(1)}" fill="#ffffff" />`,
+    `<rect x="${bounds.minX.toFixed(1)}" y="${bounds.minY.toFixed(1)}" width="${bounds.vbW.toFixed(1)}" height="${bounds.vbH.toFixed(1)}" fill="${isNeutral || som ? "#ffffff" : "#f8f4eb"}" />`,
   );
 
   // Optional SoM subtle alignment grid

@@ -1,6 +1,6 @@
 # orthel-bench
 
-[简体中文](README.zh-CN.md) · [Layout gallery](https://sigma-2026.github.io/orthel-bench/) · [Drag lab](https://sigma-2026.github.io/orthel-bench/drag/) · [MIT](LICENSE) · [Engine](https://github.com/sigma-2026/orthel)
+[简体中文](README.zh-CN.md) · [Layout Atlas](https://sigma-2026.github.io/orthel-bench/) · [Drag lab](https://sigma-2026.github.io/orthel-bench/drag/) · [MIT](LICENSE) · [Engine](https://github.com/sigma-2026/orthel)
 
 An independent test and measurement harness for **orthel**. Use it to answer three different questions: Does the drawing obey the geometry contract? Did a change make the same graphs better or worse? Does the editor keep measured handles connected during a drag? It is a development tool, not a service to deploy or a runtime dependency of the engine.
 

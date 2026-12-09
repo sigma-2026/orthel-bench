@@ -1,31 +1,30 @@
 :root {
   color-scheme: light;
-  --ink: #20382e;
-  --line: #cad5c8;
+  --paper: #f8f4eb;
+  --ink: #26211f;
+  --red: #a53b2c;
+  --line: #b6ac9c;
+  --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
   font:
-    15px/1.45 -apple-system,
+    15px/1.4 -apple-system,
     BlinkMacSystemFont,
     "Segoe UI",
     sans-serif;
   color: var(--ink);
-  background: #f7f8f4;
+  background: var(--paper);
 }
 body {
   margin: 0;
 }
 .lab {
+  box-sizing: border-box;
+  margin: auto;
+  width: min(1580px, 100%);
+  padding: 0 clamp(16px, 3.7vw, 70px);
   display: flex;
   flex-direction: column;
   height: 100svh;
-  min-height: 365px;
-}
-.mast,
-.lab-title,
-.frame {
-  box-sizing: border-box;
-  width: min(1500px, 100%);
-  margin: 0 auto;
-  padding-inline: clamp(16px, 3.6vw, 60px);
+  min-height: 370px;
 }
 .mast,
 .identity,
@@ -36,143 +35,165 @@ footer,
   align-items: center;
 }
 .mast {
-  min-height: 63px;
-  border-bottom: 1px solid var(--line);
+  min-height: 52px;
+  border-bottom: 1px solid var(--ink);
   justify-content: space-between;
 }
 .mast a {
-  font-weight: 580;
-  text-decoration: none;
+  font: 12px var(--mono);
   color: inherit;
-  font-size: 13px;
+  text-decoration: none;
 }
 .mast a:hover {
   text-decoration: underline;
 }
 .identity {
-  gap: 11px;
-  font-weight: 550;
+  gap: 8px;
+  text-transform: uppercase;
+  font: 11px var(--mono);
+}
+.identity svg {
+  color: var(--red);
 }
 .identity b {
-  font-size: 25px;
-  letter-spacing: -1.2px;
+  text-transform: lowercase;
+  letter-spacing: -0.085em;
+  font:
+    720 23px/1 Helvetica,
+    Arial,
+    sans-serif;
 }
 .identity span {
-  color: #8b998d;
+  color: #8a7f74;
 }
 .lab-title {
   justify-content: space-between;
-  padding-block: clamp(14px, 3vh, 30px) 16px;
+  gap: 10px;
+  padding: clamp(12px, 2.3vh, 25px) 0 14px;
+  border-bottom: 3px double var(--ink);
+  margin-bottom: 12px;
 }
-.lab-title p {
-  font:
-    600 10.5px/1.4 ui-monospace,
-    monospace;
-  letter-spacing: 0.14em;
-  color: #57695b;
+.lab-title p,
+.meter span {
+  font: 500 10px/1.4 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  color: var(--red);
   margin: 0 0 4px;
 }
 .lab-title h1 {
-  margin: 0;
-  font-size: clamp(34px, 3.7vw, 54px);
-  line-height: 1.1;
-  letter-spacing: -0.055em;
-  font-weight: 620;
-}
-.lab-title span,
-footer {
   font:
-    12px/1.4 ui-monospace,
-    monospace;
+    400 clamp(48px, 6.5vw, 98px) / 1 Georgia,
+    serif;
+  letter-spacing: -0.075em;
+  margin: 0;
+}
+.meter {
+  min-width: 110px;
+  text-align: right;
+}
+.meter output {
+  display: block;
+  color: var(--red);
+  font:
+    italic 32px/1.15 Georgia,
+    serif;
+  font-variant-numeric: tabular-nums;
+}
+.meter small {
+  color: var(--ink);
+  font-size: 20px;
+}
+.meter-track {
+  height: 4px;
+  margin-top: 4px;
+  background: #d9d0bf;
+}
+.meter-track i {
+  background: var(--red);
+  height: 100%;
+  display: block;
 }
 .frame {
-  flex: 1;
   min-height: 0;
-  padding-bottom: 16px;
+  flex: 1;
   display: flex;
   flex-direction: column;
 }
 .react-flow {
   flex: 1;
   min-height: 0;
-  border: 1px solid var(--line);
-  border-radius: 12px 12px 0 0;
   box-sizing: border-box;
-  background: #fcfdf9 radial-gradient(#bdc9baaa 0.7px, transparent 1px) 0 0/18px
-    18px;
-  --xy-edge-stroke-default: #718775;
+  border-block: 1px solid var(--line);
+  background: var(--paper) radial-gradient(#b7ab94 0.7px, transparent 0.9px) 0
+    0/22px 22px;
+  --xy-edge-stroke-default: #817665;
   --xy-edge-stroke-width-default: 1.5;
 }
 .step-card {
   box-sizing: content-box;
   width: 108px;
   height: 48px;
-  border-radius: 7px;
-  background: #fff;
-  border: 1px solid #9aaf9a;
+  border: 1px solid #938371;
+  background: #f6f0e3;
   display: grid;
   place-items: center;
-  color: #284332;
-  font-weight: 600;
-  font-size: 14px;
+  color: #3c322a;
+  font: 600 13px var(--mono);
 }
 .react-flow__node.selected .step-card,
 .react-flow__node.dragging .step-card {
-  background: #dcf1a7;
-  border-color: #688253;
+  background: #963b2f;
+  color: white;
+  border-color: #742e24;
 }
 .step-card .react-flow__handle {
-  background: #fcfff7;
-  border: 1px solid #56765c;
+  background: #fffaf2;
+  border: 1px solid #73564a;
 }
 .react-flow__attribution {
   font-size: 9px;
 }
 footer {
-  border: 1px solid var(--line);
-  border-top: 0;
-  background: white;
-  border-radius: 0 0 12px 12px;
-  padding: 5px 10px;
-  min-height: 34px;
+  min-height: 45px;
+  gap: 10px;
   justify-content: space-between;
-  gap: 8px;
+  font: 12px var(--mono);
 }
 .zoom button {
-  background: white;
   border: 0;
-  cursor: pointer;
-  height: 33px;
-  min-width: 32px;
-  font: 600 15px system-ui;
+  background: none;
   color: var(--ink);
-  border-radius: 5px;
+  cursor: pointer;
+  min-height: 34px;
+  min-width: 34px;
+  font: 15px var(--mono);
 }
 .zoom button:hover {
-  background: #eaf1e3;
+  background: #e9dfce;
 }
 .zoom button:focus-visible,
 .mast a:focus-visible {
-  outline: 2px solid #59803c;
+  outline: 2px solid var(--red);
 }
-@media (max-width: 650px) {
+@media (max-width: 600px) {
   .mast {
-    min-height: 50px;
+    min-height: 43px;
   }
-  .identity {
-    font-size: 13px;
+  .meter {
+    min-width: 85px;
   }
-  .identity b {
-    font-size: 22px;
+  .meter output {
+    font-size: 25px;
   }
-  .identity svg {
-    width: 26px;
+  .meter span,
+  .lab-title p {
+    font-size: 9px;
   }
-  .lab-title span,
   footer {
     font-size: 11px;
   }
-  .frame {
-    padding-bottom: 9px;
+  .lab-title {
+    padding: 12px 0 8px;
   }
 }

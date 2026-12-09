@@ -19,6 +19,13 @@
     $("index").textContent = i + 1 + " / " + visible.length;
     $("prev").disabled = i < 1;
     $("next").disabled = i < 0 || i + 1 >= visible.length;
+    $("plate-number").textContent = t
+      ? String(cases.indexOf(t) + 1).padStart(2, "0")
+      : "—";
+    $("plate-category").textContent = (
+      t?.dataset.category ?? "Collection"
+    ).replaceAll("-", " / ");
+    $("plate-title").textContent = t?.dataset.title ?? "No matching cases";
     if (!t) return;
     const svg = [...$("case").querySelectorAll(".drawing svg")];
     if (svg.length === 2) {

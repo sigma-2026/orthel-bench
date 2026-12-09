@@ -184,12 +184,11 @@ function App() {
     <main className="lab">
       <header className="mast">
         <div className="identity">
-          <svg width="30" height="30" viewBox="0 0 36 36" aria-hidden="true">
-            <rect width="36" height="36" rx="9" fill="#203e34" />
+          <svg width="24" height="24" viewBox="0 0 48 48" aria-hidden="true">
             <path
-              d="M9 21v-7a5 5 0 0 1 5-5h8M27 15v7a5 5 0 0 1-5 5h-8M13 23l10-10"
+              d="M6 40V16h21V6M13 41V23h21V6M20 42V30h21V6"
               fill="none"
-              stroke="#d2f477"
+              stroke="currentColor"
               strokeWidth="3.6"
             />
           </svg>
@@ -203,17 +202,29 @@ function App() {
               : "https://sigma-2026.github.io/orthel-bench/"
           }
         >
-          Layout gallery ↗
+          Layout Atlas ↗
         </a>
       </header>
       <div className="lab-title">
         <div>
-          <p>REACT FLOW 13</p>
-          <h1>Drag lab</h1>
+          <p>Movement study · React Flow 13</p>
+          <h1>
+            Drag <em>Lab</em>
+          </h1>
         </div>
-        <span>
-          {initial.length} nodes · {links.length} edges
-        </span>
+        <div className="meter">
+          <span>Routes reused</span>
+          <output>
+            {stats.reuse.at(-1) ?? "—"} <small>/ {links.length}</small>
+          </output>
+          <div className="meter-track" aria-hidden="true">
+            <i
+              style={{
+                width: (100 * (stats.reuse.at(-1) ?? 0)) / links.length + "%",
+              }}
+            />
+          </div>
+        </div>
       </div>
       <section className="frame" aria-label="Drag a workflow step">
         <ReactFlow
@@ -232,8 +243,8 @@ function App() {
             {!ready
               ? "Measuring handles…"
               : stats.reuse.length
-                ? stats.reuse.at(-1) + " / " + links.length + " routes reused"
-                : "Drag a step to see which routes stay in place."}
+                ? initial.length + " nodes · " + links.length + " edges"
+                : "Drag a step to measure route reuse."}
           </span>
           <div className="zoom">
             <button onClick={() => zoomOut()} aria-label="Zoom out">

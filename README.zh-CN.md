@@ -1,6 +1,6 @@
 # orthel-bench
 
-[English](README.md) · [在线图册](https://sigma-2026.github.io/orthel-bench/) · [拖动实验台](https://sigma-2026.github.io/orthel-bench/drag/) · [MIT 许可证](LICENSE) · [布局引擎](https://github.com/sigma-2026/orthel)
+[English](README.md) · [Layout Atlas 在线图册](https://sigma-2026.github.io/orthel-bench/) · [拖动实验台](https://sigma-2026.github.io/orthel-bench/drag/) · [MIT 许可证](LICENSE) · [布局引擎](https://github.com/sigma-2026/orthel)
 
 这是 orthel 的独立验证仓库。它检查实际输出的折线、用同一批图对比版本、在真实 React Flow 中拖动节点。它供开发和回归验证使用，不需要部署进业务，也不进入引擎安装包。
 

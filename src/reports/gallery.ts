@@ -13,7 +13,7 @@ const galleryJs = readFileSync(
   "utf8",
 );
 const brandMark =
-  '<svg aria-hidden="true" width="30" height="30" viewBox="0 0 36 36"><rect width="36" height="36" rx="9" fill="#203e34"/><path d="M9 21v-7a5 5 0 0 1 5-5h8M27 15v7a5 5 0 0 1-5 5h-8M13 23l10-10" fill="none" stroke="#d2f477" stroke-width="3.6"/></svg>';
+  '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 48 48"><path d="M6 40V16h21V6M13 41V23h21V6M20 42V30h21V6" fill="none" stroke="currentColor" stroke-width="3.6"/></svg>';
 
 function escHtml(s: string): string {
   return s
@@ -201,7 +201,7 @@ export function generateHtmlGallery(
                 includeBridgePaths: engine === "orthel",
               })
             : "";
-        return `<figure class="pane"><figcaption class="pane-head"><span class="letter">${letter}</span><strong>${engine}</strong><span class="flag ${errs || !run?.ok ? "bad" : "warn"}">${status}</span>${svg ? '<button class="expand" aria-label="Enlarge ' + engine + ' drawing" title="Enlarge drawing">⤢</button>' : ""}</figcaption>
+        return `<figure class="pane"><figcaption class="pane-head"><span class="letter">Fig. ${letter}</span><strong>${engine}</strong><span class="flag ${errs || !run?.ok ? "bad" : "warn"}">${status}</span>${svg ? '<button class="expand" aria-label="Enlarge ' + engine + ' drawing" title="Enlarge drawing">⤢</button>' : ""}</figcaption>
       <div class="drawing">${svg || escHtml(run?.error ?? "No drawing available")}</div>
       <div class="pane-foot"><span><b>${fmtNum(m?.edgeCrossings)}</b> crossings</span><span><b>${fmtNum(m?.totalBends)}</b> bends</span><span>${fmtMs(run?.elapsedMs)}</span></div></figure>`;
       };
@@ -229,17 +229,18 @@ export function generateHtmlGallery(
       return `<template data-id="${escHtml(r.caseId)}" data-title="${escHtml(r.title)}" data-category="${escHtml(r.category)}" data-violation="${+violations}" data-elk-error="${+invalid}" data-crossings="${+(!invalid && (r.deltas?.crossingsDelta ?? 0) > 0)}" data-score="${r.deltas?.regressionScore ?? 0}" data-speedup="${r.deltas?.speedupRatio ?? 0}">
 
       <div class="compare">${pane(r.orthel, "orthel", "A")}${pane(r.elkjs, "elkjs", "B")}</div>
-      <div class="case-foot"><span class="category">${escHtml(r.category)} · Same scale</span><span class="status ${r.contractParity.passed ? "" : "bad"}">${r.contractParity.passed ? "✓ Contract passed" : "× Contract failed"}</span><button id="bridges-toggle" class="btn" aria-pressed="false">Orthel bridges</button></div>
+      <div class="case-foot"><span class="category">Both figures at the same scale</span><span class="status ${r.contractParity.passed ? "" : "bad"}">${r.contractParity.passed ? "✓ Contract passed" : "× Contract failed"}</span><button id="bridges-toggle" class="btn" aria-pressed="false">Orthel bridges</button></div>
       <details class="details"><summary>Case details${issues.length ? " · " + issues.length + " issues" : ""}</summary><div class="info"><p><code>${escHtml(r.caseId)}</code></p><p>${escHtml(r.description)}</p><p>Drawing area (orthel / elkjs): ${fmtNum(r.orthel.metrics?.area)} / ${fmtNum(r.elkjs?.metrics?.area)} px²</p>
       <p>Speed ratio (elkjs / orthel): ${fmtNum(r.deltas?.speedupRatio, 1)}× · Attention score: ${fmtNum(r.deltas?.regressionScore, 1)}</p>${issues.length ? '<ul class="issue-list">' + issues.map((v) => "<li>" + escHtml(v) + "</li>").join("") + "</ul>" : ""}</div></details></template>`;
     })
     .join("\n");
   const row = (label: string, a: number, b: number) =>
     `<tr><th scope="row">${label}</th><td>${a}</td><td>${b}</td></tr>`;
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escHtml(meta.title)}</title><style>${galleryCss}</style></head><body>
-    <header><div class="mast wrap"><div class="brand">${brandMark}<b>orthel</b><i>/</i> Bench</div><nav>${meta.dragLabHref ? '<a href="' + escHtml(meta.dragLabHref) + '">Drag lab ↗</a>' : ""}<a href="https://github.com/sigma-2026/orthel-bench">GitHub ↗</a></nav></div></header>
-    <main class="wrap"><div class="heading"><div><p class="eyebrow">${reports.length} cases</p><h1>${reports.some((r) => r.category === "shadow-traffic") ? "Replay gallery" : "Layout gallery"}</h1></div><button id="run" class="btn">Run summary</button></div>
-    <div class="picker"><select id="case-select" aria-label="Choose a case"></select><button class="btn" id="filter-toggle" aria-controls="filters" aria-expanded="false">Filter</button><div class="pager"><span class="counter" id="index" aria-live="polite"></span><button class="btn" id="prev" aria-label="Previous case">←</button><button class="btn" id="next" aria-label="Next case">→</button></div></div>
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${reports.some((r) => r.category === "shadow-traffic") ? "Replay Atlas" : "Layout Atlas"} · orthel Bench</title><style>${galleryCss}</style></head><body>
+    <header><div class="mast wrap"><div class="brand">${brandMark}<b>orthel</b><i>/</i> <span>Bench</span></div><nav>${meta.dragLabHref ? '<a href="' + escHtml(meta.dragLabHref) + '">Drag lab ↗</a>' : ""}<a href="https://github.com/sigma-2026/orthel-bench">GitHub ↗</a></nav></div></header>
+    <main class="wrap">
+    <div class="heading"><h1>${reports.some((r) => r.category === "shadow-traffic") ? "Replay" : "Layout"} <em>Atlas</em></h1><div class="collection"><span>${reports.length} cases</span><button id="run">Run summary ↗</button></div></div>
+    <div class="plate-head"><div class="plate-number" id="plate-number" aria-hidden="true">01</div><div class="plate-name"><p class="eyebrow" id="plate-category"></p><h2 id="plate-title">Choose a case</h2></div><div class="picker"><label class="contents">Contents ▾<select id="case-select" aria-label="Choose a case"></select></label><button class="btn" id="filter-toggle" aria-controls="filters" aria-expanded="false">Filter</button><div class="pager"><button class="btn" id="prev" aria-label="Previous case">←</button><span class="counter" id="index" aria-live="polite"></span><button class="btn" id="next" aria-label="Next case">→</button></div></div></div>
     <div class="filter-grid" id="filters" hidden><label>Search<input type="search" placeholder="Title or case ID" id="search"></label><label>Show<select id="filter"><option value="all">All cases</option><option value="violation">Orthel warnings / errors</option><option value="elkError">Invalid reference</option><option value="crossings">More crossings in orthel</option>${categories.map((c) => '<option value="cat:' + escHtml(c) + '">' + escHtml(c) + "</option>").join("")}</select></label><label>Sort<select id="sort"><option value="collection">Collection</option><option value="score">Highest attention</option><option value="speedup">Highest speed ratio</option><option value="id">Case ID</option></select></label></div>
     <article id="case"></article><p id="empty" hidden>No matching cases. <button class="btn" id="clear">Clear filters</button></p><noscript>Enable JavaScript to browse drawings, or open the Markdown summary.</noscript>${templates}</main>
     <dialog id="run-dialog" aria-labelledby="run-title"><div class="dialog-head"><h2 id="run-title">Run summary</h2><button class="btn close" aria-label="Close summary">×</button></div><p>${escHtml(meta.title)}</p><p class="subtle">${escHtml(meta.generatedAt)}</p><table><thead><tr><th>Metric</th><th>orthel</th><th>elkjs</th></tr></thead><tbody>
