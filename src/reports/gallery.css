@@ -481,6 +481,13 @@ th:first-child {
   }
   .mast nav {
     gap: 10px;
+    font-size: 11px;
+  }
+  .mast nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    white-space: nowrap;
   }
   .filter-grid > * {
     min-width: 0;
@@ -715,5 +722,17 @@ th:first-child {
   }
   .caption h3 {
     font-size: 16px;
+  }
+  .brand {
+    gap: 5px;
+  }
+  .mast nav {
+    gap: 8px;
+  }
+}
+@media (max-width: 360px) {
+  .brand span,
+  .brand i {
+    display: none;
   }
 }
