@@ -5,6 +5,7 @@
   "description": "Independent Clean-Room Black-Box Verification, Differential Benchmarking & Visual Regression Harness for orthel",
   "type": "module",
   "scripts": {
+    "build:site": "node scripts/build-site.mjs",
     "build:rust": "cargo build --release --manifest-path Cargo.toml",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",

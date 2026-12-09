@@ -16,6 +16,7 @@ import {
   useNodesInitialized,
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
+import "./canvas.css";
 import { FlowRoutingSession } from "@orthel/react-flow";
 
 const size = Math.min(
@@ -51,17 +52,7 @@ const links = initial.flatMap((n, i) =>
 );
 function Card({ data }) {
   return (
-    <div
-      style={{
-        width: 108,
-        height: 48,
-        background: "#eff6ff",
-        border: "1px solid #365375",
-        borderRadius: 5,
-        display: "grid",
-        placeItems: "center",
-      }}
-    >
+    <div className="step-card">
       <Handle type="target" id="in" position={Position.Left} />
       {data.label}
       <Handle
@@ -101,7 +92,7 @@ function App() {
     session = useRef(new FlowRoutingSession()),
     sample = useRef(null),
     input = useRef(null);
-  const { getInternalNode } = useReactFlow(),
+  const { getInternalNode, fitView, zoomIn, zoomOut } = useReactFlow(),
     measured = useNodesInitialized();
   useEffect(() => {
     const mark = (e) => {
@@ -190,22 +181,73 @@ function App() {
     }
   }, [edges]);
   return (
-    <main style={{ height: "100vh", display: "flex", flexDirection: "column" }}>
-      <div style={{ padding: 9 }}>
-        React Flow 13 · {initial.length} nodes / {links.length} edges ·{" "}
-        {ready ? "Drag a step" : "Measuring handles…"}
+    <main className="lab">
+      <header className="mast">
+        <div className="identity">
+          <svg width="30" height="30" viewBox="0 0 36 36" aria-hidden="true">
+            <rect width="36" height="36" rx="9" fill="#203e34" />
+            <path
+              d="M9 21v-7a5 5 0 0 1 5-5h8M27 15v7a5 5 0 0 1-5 5h-8M13 23l10-10"
+              fill="none"
+              stroke="#d2f477"
+              strokeWidth="3.6"
+            />
+          </svg>
+          <b>orthel</b>
+          <span>/</span> Bench
+        </div>
+        <a
+          href={
+            location.pathname.includes("/drag/")
+              ? "../"
+              : "https://sigma-2026.github.io/orthel-bench/"
+          }
+        >
+          Layout gallery ↗
+        </a>
+      </header>
+      <div className="lab-title">
+        <div>
+          <p>REACT FLOW 13</p>
+          <h1>Drag lab</h1>
+        </div>
+        <span>
+          {initial.length} nodes · {links.length} edges
+        </span>
       </div>
-      <ReactFlow
-        nodes={nodes}
-        edges={edges}
-        onNodesChange={changed}
-        nodeTypes={nodeTypes}
-        edgeTypes={edgeTypes}
-        fitView
-        fitViewOptions={{ padding: 0.08, maxZoom: 1 }}
-        panOnDrag={false}
-        nodesConnectable={false}
-      />
+      <section className="frame" aria-label="Drag a workflow step">
+        <ReactFlow
+          nodes={nodes}
+          edges={edges}
+          onNodesChange={changed}
+          nodeTypes={nodeTypes}
+          edgeTypes={edgeTypes}
+          fitView
+          fitViewOptions={{ padding: 0.08, maxZoom: 1 }}
+          panOnDrag={true}
+          nodesConnectable={false}
+        />
+        <footer>
+          <span>
+            {!ready
+              ? "Measuring handles…"
+              : stats.reuse.length
+                ? stats.reuse.at(-1) + " / " + links.length + " routes reused"
+                : "Drag a step to see which routes stay in place."}
+          </span>
+          <div className="zoom">
+            <button onClick={() => zoomOut()} aria-label="Zoom out">
+              −
+            </button>
+            <button onClick={() => zoomIn()} aria-label="Zoom in">
+              +
+            </button>
+            <button onClick={() => fitView({ padding: 0.08, maxZoom: 1 })}>
+              Fit
+            </button>
+          </div>
+        </footer>
+      </section>
     </main>
   );
 }

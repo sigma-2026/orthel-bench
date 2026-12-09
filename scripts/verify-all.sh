@@ -30,7 +30,7 @@ pnpm memory
 
 echo ""
 echo "[6/7] Running full differential benchmark + shadow replay + HTML visual galleries..."
-pnpm bench
+if [[ "${BUILD_PUBLIC_SITE:-0}" == "1" ]]; then pnpm build:site; else pnpm bench; fi
 pnpm shadow -- --input ./traffic/sample-frontend-traffic.jsonl --out ./reports/shadow
 
 echo ""

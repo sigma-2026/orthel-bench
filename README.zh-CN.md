@@ -1,20 +1,12 @@
 # orthel-bench
 
-[English](README.md) · [MIT 许可证](LICENSE) · [布局引擎](https://github.com/sigma-2026/orthel)
+[English](README.md) · [在线图册](https://sigma-2026.github.io/orthel-bench/) · [拖动实验台](https://sigma-2026.github.io/orthel-bench/drag/) · [MIT 许可证](LICENSE) · [布局引擎](https://github.com/sigma-2026/orthel)
 
 这是 orthel 的独立验证仓库。它检查实际输出的折线、用同一批图对比版本、在真实 React Flow 中拖动节点。它供开发和回归验证使用，不需要部署进业务，也不进入引擎安装包。
 
-```mermaid
-flowchart LR
-  A["原创图与固定种子"] --> B["指定提交的 Rust / WASM"]
-  A --> C["独立对照引擎的公共接口"]
-  B --> D["协议、坐标与逐段几何检查"]
-  B --> E["交叉、占宽、折点与耗时"]
-  C --> E
-  D --> F["JSON 报告、SVG 对照、盲评图册"]
-  E --> F
-  G["真实 React Flow 拖动"] --> H["端口贴合与无关边复用"]
-```
+[![沙漏 DAG：orthel 与 elkjs 的同尺度绘图](docs/gallery.svg)](https://sigma-2026.github.io/orthel-bench/)
+
+图册每次展示一张输入图的两份布局，统一比例，点击右上角可放大。展开单例详情看告警，打开运行摘要看整批指标。本地执行 `pnpm build:site` 后，可用静态服务器打开 `dist/site/`；站点只使用新生成的合成案例和拖动实验台，不会复制本地回放报告。
 
 ## 从空目录复测
 

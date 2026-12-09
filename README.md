@@ -1,20 +1,10 @@
 # orthel-bench
 
-[简体中文](README.zh-CN.md) · [MIT](LICENSE) · [Engine](https://github.com/sigma-2026/orthel)
+[简体中文](README.zh-CN.md) · [Layout gallery](https://sigma-2026.github.io/orthel-bench/) · [Drag lab](https://sigma-2026.github.io/orthel-bench/drag/) · [MIT](LICENSE) · [Engine](https://github.com/sigma-2026/orthel)
 
 An independent test and measurement harness for **orthel**. Use it to answer three different questions: Does the drawing obey the geometry contract? Did a change make the same graphs better or worse? Does the editor keep measured handles connected during a drag? It is a development tool, not a service to deploy or a runtime dependency of the engine.
 
-```mermaid
-flowchart LR
-  I["Original graphs / fixed seeds"] --> E["Pinned orthel: native + WASM"]
-  I --> R["Reference engines via public APIs"]
-  E --> V["Independent geometry + protocol checks"]
-  R --> M["Routed geometry and timing comparison"]
-  E --> M
-  V --> O["JSON, SVG and blind review galleries"]
-  M --> O
-  C["React Flow canvas"] --> D["Real drag: handles and route reuse"]
-```
+[![Same-scale drawings of the hourglass DAG in orthel and elkjs](docs/gallery.svg)](https://sigma-2026.github.io/orthel-bench/)
 
 ## Reproduce a run
 
@@ -31,7 +21,11 @@ pnpm verify:all
 pnpm bench:dag --bends --check --json reports/bends.json --svg reports/bends.svg
 ```
 
-Open `reports/gallery.html` for the drawing comparison and `reports/summary.md` for metrics. `verify:all` runs the native property checks, WASM memory stress, Vitest suites, six sample replays and visual export. It does **not** call a paid model. Generated reports are local; the small frozen baselines and recorded measurements live in [interactive/](interactive/).
+Open `reports/gallery.html` to browse one case at a time. Both drawings use the same scale; expand either for a closer look. Open the run summary for aggregate metrics, or case details for individual warnings. See `reports/summary.md` for the Markdown table.
+
+To build the public demo locally, run `pnpm build:site` and serve `dist/site/`. It generates a fresh synthetic gallery and a drag lab; it never copies local replay reports.
+
+`verify:all` runs the native property checks, WASM memory stress, Vitest suites, six sample replays and visual export. It does **not** call a paid model. Generated reports are local; the small frozen baselines and recorded measurements live in [interactive/](interactive/).
 
 | Question | Run from this repository | How to read it |
 |---|---|---|

@@ -73,6 +73,8 @@ jobs:
 
       - name: Full verification pipeline
         working-directory: orthel-bench
+        env:
+          BUILD_PUBLIC_SITE: "1"
         run: pnpm verify:all
 
       - name: Interactive layout baselines (shared DAGs, trees, dragging and spatial queries)
@@ -110,3 +112,27 @@ jobs:
             orthel-bench/reports/shadow/
             orthel-bench/reports/visual/
           retention-days: 14
+
+      - name: Upload the synthetic gallery and drag lab
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: orthel-bench/dist/site
+
+  pages:
+    needs: verify
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: bench-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Deploy verified synthetic gallery
+        id: publish
+        uses: actions/deploy-pages@v4

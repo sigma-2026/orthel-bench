@@ -1,16 +1,27 @@
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { buildFullCorpus } from "../corpus/topologies.js";
-import { BENCH_ROOT, loadOrthelModules, ORTHEL_ROOT } from "../engines/orthel-loader.js";
-import { writeGalleryArtifacts } from "../reports/gallery.js";
+import {
+  BENCH_ROOT,
+  loadOrthelModules,
+  ORTHEL_ROOT,
+} from "../engines/orthel-loader.js";
+import {
+  generateHtmlGallery,
+  writeGalleryArtifacts,
+} from "../reports/gallery.js";
 import { runDifferentialSuite } from "../shadow/shadow-replay.js";
 
 const MAX_WASM_RAW_BYTES = 160 * 1024;
 const MAX_WASM_GZIP_BYTES = 70 * 1024;
 
-function readProvenance(): { gitHead: string; gitDirty: boolean; wasmSha256: string } {
+function readProvenance(): {
+  gitHead: string;
+  gitDirty: boolean;
+  wasmSha256: string;
+} {
   let gitHead = "unknown";
   let gitDirty = false;
   try {
@@ -26,8 +37,13 @@ function readProvenance(): { gitHead: string; gitDirty: boolean; wasmSha256: str
   } catch {
     // Ignore when git metadata is unavailable
   }
-  const wasmBytes = readFileSync(resolve(ORTHEL_ROOT, "packages/orthel/wasm/orthel.wasm"));
-  const wasmSha256 = createHash("sha256").update(wasmBytes).digest("hex").slice(0, 16);
+  const wasmBytes = readFileSync(
+    resolve(ORTHEL_ROOT, "packages/orthel/wasm/orthel.wasm"),
+  );
+  const wasmSha256 = createHash("sha256")
+    .update(wasmBytes)
+    .digest("hex")
+    .slice(0, 16);
   return { gitHead, gitDirty, wasmSha256 };
 }
 
@@ -49,29 +65,54 @@ async function main(): Promise<void> {
 
   const { reports, summary } = await runDifferentialSuite(corpus);
 
-  const artifacts = writeGalleryArtifacts(outDir, "", reports, summary, {
+  const meta = {
     title: "orthel vs elkjs — Black-Box Verification & Differential Gallery",
     generatedAt: new Date().toISOString(),
     wasmRawBytes: mods.wasmRawBytes,
     wasmGzipBytes: mods.wasmGzipBytes,
-  });
+  };
+  const artifacts = writeGalleryArtifacts(outDir, "", reports, summary, meta);
+  if (process.argv.includes("--public-site")) {
+    writeFileSync(
+      resolve(BENCH_ROOT, "dist/site/index.html"),
+      generateHtmlGallery(reports, summary, {
+        ...meta,
+        dragLabHref: "./drag/",
+      }),
+    );
+  }
 
   console.log("\n=== Benchmark Summary ===");
   console.log(`Total Cases:              ${summary.totalCases}`);
-  console.log(`Contract Parity:          ${summary.contractParityPassed}/${summary.totalCases}`);
-  console.log(`Orthel Hard Errors:       ${summary.orthelInvariantErrors} (warnings: ${summary.orthelInvariantWarnings})`);
-  console.log(`elkjs Hard Errors:        ${summary.elkjsInvariantErrors} (warnings: ${summary.elkjsInvariantWarnings})`);
-  console.log(`Median Speedup:           ${summary.medianSpeedup.toFixed(1)}x (total ${summary.totalOrthelMs.toFixed(1)}ms vs ${summary.totalElkjsMs.toFixed(1)}ms)`);
-  console.log(`Crossings (Orthel/elkjs): ${summary.orthelTotalCrossings} / ${summary.elkjsTotalCrossings} (win/tie ${(summary.crossingsWinOrTieRate * 100).toFixed(1)}%)`);
-  console.log(`Bends (Orthel/elkjs):     ${summary.orthelTotalBends} / ${summary.elkjsTotalBends} (win/tie ${(summary.bendsWinOrTieRate * 100).toFixed(1)}%)`);
-  console.log(`Edge-Thru-Node (O/E):     ${summary.orthelTotalEdgeThroughNode} / ${summary.elkjsTotalEdgeThroughNode}`);
+  console.log(
+    `Contract Parity:          ${summary.contractParityPassed}/${summary.totalCases}`,
+  );
+  console.log(
+    `Orthel Hard Errors:       ${summary.orthelInvariantErrors} (warnings: ${summary.orthelInvariantWarnings})`,
+  );
+  console.log(
+    `elkjs Hard Errors:        ${summary.elkjsInvariantErrors} (warnings: ${summary.elkjsInvariantWarnings})`,
+  );
+  console.log(
+    `Median Speedup:           ${summary.medianSpeedup.toFixed(1)}x (total ${summary.totalOrthelMs.toFixed(1)}ms vs ${summary.totalElkjsMs.toFixed(1)}ms)`,
+  );
+  console.log(
+    `Crossings (Orthel/elkjs): ${summary.orthelTotalCrossings} / ${summary.elkjsTotalCrossings} (win/tie ${(summary.crossingsWinOrTieRate * 100).toFixed(1)}%)`,
+  );
+  console.log(
+    `Bends (Orthel/elkjs):     ${summary.orthelTotalBends} / ${summary.elkjsTotalBends} (win/tie ${(summary.bendsWinOrTieRate * 100).toFixed(1)}%)`,
+  );
+  console.log(
+    `Edge-Thru-Node (O/E):     ${summary.orthelTotalEdgeThroughNode} / ${summary.elkjsTotalEdgeThroughNode}`,
+  );
   console.log("\nArtifacts written:");
   console.log(`  HTML Gallery: ${artifacts.htmlPath}`);
   console.log(`  Markdown:     ${artifacts.mdPath}`);
   console.log(`  JSON Report:  ${artifacts.jsonPath}`);
 
   const sizeExceeded =
-    mods.wasmRawBytes > MAX_WASM_RAW_BYTES || mods.wasmGzipBytes > MAX_WASM_GZIP_BYTES;
+    mods.wasmRawBytes > MAX_WASM_RAW_BYTES ||
+    mods.wasmGzipBytes > MAX_WASM_GZIP_BYTES;
   if (sizeExceeded) {
     console.error(
       `\n[FAIL] WASM budget exceeded: raw=${mods.wasmRawBytes} (max ${MAX_WASM_RAW_BYTES}), gzip=${mods.wasmGzipBytes} (max ${MAX_WASM_GZIP_BYTES})`,
@@ -79,8 +120,13 @@ async function main(): Promise<void> {
     process.exitCode = 1;
   }
 
-  if (summary.orthelInvariantErrors > 0 || summary.contractParityPassed < summary.totalCases) {
-    console.error("\n[FAIL] Hard invariant or contract parity failure detected!");
+  if (
+    summary.orthelInvariantErrors > 0 ||
+    summary.contractParityPassed < summary.totalCases
+  ) {
+    console.error(
+      "\n[FAIL] Hard invariant or contract parity failure detected!",
+    );
     process.exitCode = 1;
   }
 }

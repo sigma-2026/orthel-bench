@@ -1,5 +1,9 @@
 import { insertEdgeBridges, pointsToSvgPath } from "orthel";
-import type { InvariantReport, NormalizedLayout, QualityMetrics } from "../types.js";
+import type {
+  InvariantReport,
+  NormalizedLayout,
+  QualityMetrics,
+} from "../types.js";
 
 function esc(s: string): string {
   return s
@@ -11,7 +15,7 @@ function esc(s: string): string {
 
 export interface SvgRenderOptions {
   /**
-   * "engine" uses blue for orthel and violet for elkjs (great for human gallery).
+   * "engine" uses green for orthel and slate for the reference (great for human gallery).
    * "blind" uses 100% identical neutral styling for all engines (mandatory for unbiased VLM A/B tests).
    */
   theme?: "engine" | "blind";
@@ -93,11 +97,11 @@ function renderInnerElements(
 
   const isNeutral = theme === "blind";
   const isOrthel = layout.engine !== "elkjs";
-  const accentStroke = isNeutral ? "#334155" : isOrthel ? "#2563eb" : "#7c3aed";
-  const nodeFill = isNeutral ? "#f1f5f9" : isOrthel ? "#eff6ff" : "#f5f3ff";
-  const nodeBorder = isNeutral ? "#475569" : isOrthel ? "#3b82f6" : "#8b5cf6";
+  const accentStroke = isNeutral ? "#334155" : isOrthel ? "#536e59" : "#596774";
+  const nodeFill = isNeutral ? "#f1f5f9" : isOrthel ? "#eaf2df" : "#eef1f3";
+  const nodeBorder = isNeutral ? "#475569" : isOrthel ? "#91a58b" : "#96a1aa";
 
-  const markerId = `${opts.markerPrefix ?? "arr"}_${layout.engine}_${layout.nodes.length}_${layout.edges.length}`;
+  const markerId = `${opts.markerPrefix ?? "arr"}_${isNeutral ? "neutral" : layout.engine}_${layout.nodes.length}_${layout.edges.length}`;
 
   const parts: string[] = [];
   parts.push(
@@ -111,14 +115,25 @@ function renderInnerElements(
 
   // Optional SoM subtle alignment grid
   if (som) {
-    const step = Math.max(40, Math.round(Math.max(bounds.vbW, bounds.vbH) / 14 / 10) * 10);
+    const step = Math.max(
+      40,
+      Math.round(Math.max(bounds.vbW, bounds.vbH) / 14 / 10) * 10,
+    );
     const gridLines: string[] = [];
-    for (let x = Math.ceil(bounds.minX / step) * step; x < bounds.minX + bounds.vbW; x += step) {
+    for (
+      let x = Math.ceil(bounds.minX / step) * step;
+      x < bounds.minX + bounds.vbW;
+      x += step
+    ) {
       gridLines.push(
         `<line x1="${x}" y1="${bounds.minY.toFixed(1)}" x2="${x}" y2="${(bounds.minY + bounds.vbH).toFixed(1)}" stroke="#f1f5f9" stroke-width="1" />`,
       );
     }
-    for (let y = Math.ceil(bounds.minY / step) * step; y < bounds.minY + bounds.vbH; y += step) {
+    for (
+      let y = Math.ceil(bounds.minY / step) * step;
+      y < bounds.minY + bounds.vbH;
+      y += step
+    ) {
       gridLines.push(
         `<line x1="${bounds.minX.toFixed(1)}" y1="${y}" x2="${(bounds.minX + bounds.vbW).toFixed(1)}" y2="${y}" stroke="#f1f5f9" stroke-width="1" />`,
       );
@@ -134,9 +149,15 @@ function renderInnerElements(
   }
 
   // 2. Edges
-  const useBridges = Boolean(opts.includeBridgePaths && layout.edges.length <= 260);
+  const useBridges = Boolean(
+    opts.includeBridgePaths && layout.edges.length <= 260,
+  );
   const bridgePaths = useBridges
-    ? insertEdgeBridges(layout.edges, { style: "arc", radius: 5, cornerRadius: 5 })
+    ? insertEdgeBridges(layout.edges, {
+        style: "arc",
+        radius: 5,
+        cornerRadius: 5,
+      })
     : null;
   for (let ei = 0; ei < layout.edges.length; ei++) {
     const e = layout.edges[ei]!;
@@ -152,7 +173,9 @@ function renderInnerElements(
         `<path class="edge-path" d="${plainD}" data-plain-d="${plainD}" data-bridge-d="${bridgeD}" fill="none" stroke="${stroke}" stroke-width="${strokeWidth}" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#${markerId})" opacity="0.9" />`,
       );
     } else {
-      const pts = e.points.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+      const pts = e.points
+        .map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`)
+        .join(" ");
       parts.push(
         `<polyline points="${pts}" fill="none" stroke="${stroke}" stroke-width="${strokeWidth}" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#${markerId})" opacity="0.9" />`,
       );
@@ -181,12 +204,23 @@ function renderInnerElements(
     const fill = isErr ? "#fee2e2" : nodeFill;
     const stroke = isErr ? "#dc2626" : nodeBorder;
     const label = n.id.length > 18 ? `${n.id.slice(0, 16)}...` : n.id;
+    const font =
+      isNeutral || som
+        ? 11
+        : Math.max(
+            6,
+            Math.min(
+              18,
+              n.height * 0.45,
+              (n.width - 7) / (Math.max(1, label.length) * 0.61),
+            ),
+          );
     parts.push(
       `<g class="node"><rect x="${n.x.toFixed(1)}" y="${n.y.toFixed(1)}" width="${n.width.toFixed(1)}" height="${n.height.toFixed(1)}" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="${isErr ? 2.5 : 1.5}" />`,
     );
     if (n.width >= 20 && n.height >= 16) {
       parts.push(
-        `<text x="${(n.x + n.width / 2).toFixed(1)}" y="${(n.y + n.height / 2 + 4).toFixed(1)}" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#0f172a">${esc(label)}</text>`,
+        `<text x="${(n.x + n.width / 2).toFixed(1)}" y="${(n.y + n.height / 2 + font * 0.35).toFixed(1)}" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="${font.toFixed(1)}" font-weight="600" fill="#0f172a">${esc(label)}</text>`,
       );
     }
     parts.push("</g>");
@@ -332,7 +366,10 @@ export function renderBeforeAfterSvg(
   const bendDelta = afterMetrics.totalBends - beforeMetrics.totalBends;
   const areaPct =
     beforeMetrics.area > 0
-      ? (((afterMetrics.area - beforeMetrics.area) / beforeMetrics.area) * 100).toFixed(1)
+      ? (
+          ((afterMetrics.area - beforeMetrics.area) / beforeMetrics.area) *
+          100
+        ).toFixed(1)
       : "0.0";
 
   const leftSubtitle = `${beforeLabel} — Crossings: ${beforeMetrics.edgeCrossings} | Bends: ${beforeMetrics.totalBends} | Area: ${Math.round(beforeMetrics.area / 1000)}k`;

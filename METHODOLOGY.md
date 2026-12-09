@@ -1,5 +1,18 @@
 # Reading and reproducing the measurements
 
+```mermaid
+flowchart LR
+  I["Original graphs / fixed seeds"] --> E["Pinned orthel: native + WASM"]
+  I --> R["Reference engines via public APIs"]
+  E --> V["Independent geometry + protocol checks"]
+  R --> M["Routed geometry and timing comparison"]
+  E --> M
+  V --> O["JSON, SVG and blind review galleries"]
+  M --> O
+  C["React Flow canvas"] --> D["Real drag: handles and route reuse"]
+```
+
+
 | Metric | Definition here | A limitation |
 |---|---|---|
 | Crossings | Strict interior intersections of the routed polylines | Shared endpoints and collinear overlap are not crossings. Geometry has separate obstacle and attachment checks. |
