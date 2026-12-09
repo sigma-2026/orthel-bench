@@ -1,0 +1,87 @@
+name: verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      orthel_ref:
+        description: "Git ref of the orthel repo to verify"
+        default: "main"
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: orthel-bench
+
+      # The subject under test lives in a sibling repository (strict clean-room separation).
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/orthel
+          ref: ${{ inputs.orthel_ref || 'main' }}
+          path: orthel
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 8
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: |
+            orthel/pnpm-lock.yaml
+            orthel-bench/pnpm-lock.yaml
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+          components: clippy, rustfmt
+
+      - name: Build orthel subject (wasm + TS packages)
+        working-directory: orthel
+        run: |
+          pnpm install --frozen-lockfile
+          ./scripts/build-wasm.sh
+          pnpm -r build
+
+      - name: Install bench dependencies
+        working-directory: orthel-bench
+        run: pnpm install --frozen-lockfile
+
+      - name: Static checks (tsc strict, rustfmt, clippy -D warnings, isolation guard)
+        working-directory: orthel-bench
+        run: pnpm lint
+
+      - name: Full verification pipeline
+        working-directory: orthel-bench
+        run: pnpm verify:all
+
+      - name: Upload reports (galleries, Blind A/B PNG pack, summaries)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orthel-bench-reports
+          path: |
+            orthel-bench/reports/gallery.html
+            orthel-bench/reports/summary.md
+            orthel-bench/reports/shadow/
+            orthel-bench/reports/visual/
+          retention-days: 14
+
+  vlm-judge:
+    # Optional nightly multimodal aesthetic scoring (needs a repository secret).
+    if: ${{ github.event_name == 'workflow_dispatch' }}
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: orthel-bench-reports
+          path: reports
+      - name: Note
+        run: echo "Run 'GEMINI_API_KEY=... pnpm visual:judge' locally or extend this job; resume cache makes reruns cheap."

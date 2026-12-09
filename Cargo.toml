@@ -1,0 +1,18 @@
+[package]
+name = "orthel-bench-rs"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Native Rust cross-boundary parity & property-fuzzing CLI for orthel-bench"
+
+[[bin]]
+name = "orthel-bench-rs"
+path = "rust/src/main.rs"
+
+[dependencies]
+orthel-core = { path = "../orthel/crates/orthel-core" }
+orthel-abi = { path = "../orthel/crates/orthel-abi" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"

@@ -1,0 +1,42 @@
+{
+  "name": "orthel-bench",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Independent Clean-Room Black-Box Verification, Differential Benchmarking & Visual Regression Harness for orthel",
+  "type": "module",
+  "scripts": {
+    "build:rust": "cargo build --release --manifest-path Cargo.toml",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:golden": "vitest run tests/01-cross-boundary-golden.test.ts",
+    "test:invariants": "vitest run tests/02-invariants-property.test.ts",
+    "test:metamorphic": "vitest run tests/03-metamorphic.test.ts",
+    "test:shadow": "vitest run tests/04-shadow-differential.test.ts",
+    "test:churn": "vitest run tests/05-mental-map-churn.test.ts",
+    "test:memory": "vitest run tests/06-wasm-memory-fuzz.test.ts",
+    "test:blindspots": "vitest run tests/07-edge-blindspots-and-reactflow.test.ts",
+    "test:visual": "vitest run tests/08-visual-pipeline.test.ts",
+    "bench": "tsx src/cli/run-bench.ts",
+    "shadow": "tsx src/cli/run-shadow.ts",
+    "memory": "tsx src/cli/run-memory.ts",
+    "visual:export": "tsx src/cli/run-visual-export.ts",
+    "visual:judge": "tsx src/cli/run-visual-judge.ts",
+    "visual:baseline": "tsx src/cli/run-visual-diff.ts save latest",
+    "visual:diff": "tsx src/cli/run-visual-diff.ts diff latest",
+    "rust:fuzz": "./target/release/orthel-bench-rs fuzz --graphs 1000 --malformed 2000 --seed 20261207",
+    "verify:all": "bash ./scripts/verify-all.sh",
+    "lint": "tsc --noEmit && node scripts/check-isolation.mjs && cargo fmt --check && cargo clippy --release --all-targets -- -D warnings",
+    "isolation": "node scripts/check-isolation.mjs",
+    "test:infra": "vitest run tests/09-bench-infrastructure.test.ts"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "elkjs": "^0.11.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
