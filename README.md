@@ -48,4 +48,6 @@ Open `reports/gallery.html` for the drawing comparison and `reports/summary.md` 
 | 96 of 118 default layouts reduced bends; 22 unchanged | Synthetic DAGs against the preceding engine; all 118 improved with explicitly movable faces. [Per-graph results](interactive/results/bends-default-2026-12-09.json). |
 | Drag routing P95 3.4 ms; median 1,980 out of 1,984 edges reused | 38 updates across three local drags in desktop Chromium; no detached endpoint or empty route observed. [Trace settings and results](interactive/results/editing-2026-12-09.json). |
 
+[Cross-browser run](interactive/results/browser-smoke-2026-12-09.json): on the 49-node / 84-edge fixture, Chromium, Firefox and WebKit each kept at least 80 old edges per update, with zero detached endpoints and zero empty routes. This is a correctness check on Linux, not a device performance claim.
+
 A repeatable synthetic result is not evidence of a customer's long-running session. See [methodology, baseline updates and browser limits](METHODOLOGY.md), [contributing](CONTRIBUTING.md), [security](SECURITY.md) and the [changelog](CHANGELOG.md). The [MIT license](LICENSE) applies to this repository's original code and fixtures; externally installed tools retain their own licenses.

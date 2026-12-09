@@ -45,5 +45,6 @@ pnpm bench:dag --bends --check --json reports/bends.json --svg reports/bends.svg
 
 - [118 张图的逐图数据](interactive/results/bends-default-2026-12-09.json)：默认 96 张折点减少、22 张持平；允许自由接线面时 118 张均改善。
 - [桌面 Chromium 拖动记录](interactive/results/editing-2026-12-09.json)：1,024 节点、1,984 条边，三次局部拖动共 38 次更新，布线 P95 为 3.4 ms，中位复用 1,980 条旧边。这不是移动端帧率或业务长会话的保证。
+- [三种浏览器实测](interactive/results/browser-smoke-2026-12-09.json)：在 Linux 的 49 节点、84 条边画布上，Chromium、Firefox、WebKit 均完成真实拖动，每次更新至少复用 80 条旧边，未出现端口误接或空路线。这不等于真机 Safari 或移动设备的性能结论。
 
 [指标口径与维护基线](METHODOLOGY.md) · [贡献](CONTRIBUTING.md) · [安全与数据](SECURITY.md) · [更新记录](CHANGELOG.md)。本仓库原创代码、样例使用 [MIT 许可证](LICENSE)；外部对照工具保留各自的许可证。

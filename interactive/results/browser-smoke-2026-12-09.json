@@ -1,0 +1,37 @@
+{
+  "source": "https://github.com/sigma-2026/orthel-bench/actions/runs/48246287403/attempts/2",
+  "engineCommit": "31d6cfef6e8c21bc4d7141e8e31cc80f6ca349e5",
+  "harnessCommit": "a7eb2fb19bec7603368996e53f8e210a43c4ab3a",
+  "runner": "ubuntu-latest",
+  "graph": {
+    "nodes": 49,
+    "edges": 84
+  },
+  "scenario": "One local 20 by 10 CSS pixel drag; input events may coalesce.",
+  "results": [
+    {
+      "browser": "chromium",
+      "version": "159.0.8154.6",
+      "updates": 10,
+      "anchorErrors": 0,
+      "empty": 0,
+      "minReused": 80
+    },
+    {
+      "browser": "firefox",
+      "version": "159.0",
+      "updates": 11,
+      "anchorErrors": 0,
+      "empty": 0,
+      "minReused": 80
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "updates": 10,
+      "anchorErrors": 0,
+      "empty": 0,
+      "minReused": 80
+    }
+  ]
+}
