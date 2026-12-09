@@ -154,7 +154,7 @@ export function generateHtmlGallery(
   reports: DifferentialCaseReport[],
   summary: ShadowSummary,
   meta: GalleryMeta,
-  writePlate?: (html: string) => string,
+  writePlate?: (caseId: string, html: string) => string,
 ): string {
   // The folio and default order must not fluctuate with run timings.
   const sorted = [...reports].sort(
@@ -244,7 +244,7 @@ export function generateHtmlGallery(
       <div class="case-foot"><span class="category">${r.elkjs?.layout ? "Both figures at the same scale" : "Orthel geometry"}</span><span class="status ${r.contractParity.passed ? "" : "bad"}">${r.contractParity.passed ? "✓ Contract passed" : "× Contract failed"}</span><button id="bridges-toggle" class="btn" aria-pressed="false">Orthel bridges</button></div>
       <details class="details"><summary>Case details${issues.length ? " · " + issues.length + " issues" : ""}</summary><div class="info"><p><code>${escHtml(r.caseId)}</code></p><p>${escHtml(r.description)}</p><p>Drawing area (orthel / elkjs): ${fmtNum(r.orthel.metrics?.area)} / ${fmtNum(r.elkjs?.metrics?.area)} px²</p>
       <p>Speed ratio (elkjs / orthel): ${fmtNum(r.deltas?.speedupRatio, 1)}× · Attention score: ${fmtNum(r.deltas?.regressionScore, 1)}</p>${issues.length ? '<ul class="issue-list">' + issues.map((v) => "<li>" + escHtml(v) + "</li>").join("") + "</ul>" : ""}</div></details>`;
-      return `<template data-id="${escHtml(r.caseId)}" data-title="${escHtml(r.title)}" data-category="${escHtml(r.category)}" data-violation="${+violations}" data-elk-error="${+invalid}" data-crossings="${+(!invalid && (r.deltas?.crossingsDelta ?? 0) > 0)}" data-score="${r.deltas?.regressionScore ?? 0}" data-speedup="${r.deltas?.speedupRatio ?? 0}"${writePlate ? ' data-src="' + escHtml(writePlate(contents)) + '"' : ""}>${writePlate ? "" : contents}</template>`;
+      return `<template data-id="${escHtml(r.caseId)}" data-title="${escHtml(r.title)}" data-category="${escHtml(r.category)}" data-violation="${+violations}" data-elk-error="${+invalid}" data-crossings="${+(!invalid && (r.deltas?.crossingsDelta ?? 0) > 0)}" data-score="${r.deltas?.regressionScore ?? 0}" data-speedup="${r.deltas?.speedupRatio ?? 0}"${writePlate ? ' data-src="' + escHtml(writePlate(r.caseId, contents)) + '"' : ""}>${writePlate ? "" : contents}</template>`;
     })
     .join("\n");
   const row = (label: string, a: number, b: number) =>

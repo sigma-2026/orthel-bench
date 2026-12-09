@@ -10,7 +10,7 @@ const server = createServer(async (req, res) => {
   const file =
     path === "/orthel-bench/"
       ? "index.html"
-      : path.match(/^\/orthel-bench\/(plates\/[a-f0-9]+\.html)$/)?.[1];
+      : path.match(/^\/orthel-bench\/(plates\/[a-z0-9-]+\.html)$/)?.[1];
   try {
     if (!file) throw new Error("Not in gallery");
     const bytes = await readFile(new URL(file, root));
@@ -43,6 +43,25 @@ try {
     requests.length,
     0,
     "the index should not request detailed drawings",
+  );
+  // Simulate a tab opened before a new Pages release. The old version tag
+  // must resolve to a file in the current deployment and to the same case.
+  const oldIndexSrc = new URL(
+    await page
+      .locator('template[data-id="dag-hourglass-layers"]')
+      .getAttribute("data-src"),
+    url,
+  );
+  assert.equal(
+    oldIndexSrc.pathname,
+    "/orthel-bench/plates/dag-hourglass-layers.html",
+  );
+  assert.ok(oldIndexSrc.searchParams.has("v"));
+  oldIndexSrc.searchParams.set("v", "previous-build");
+  const previous = await page.request.get(oldIndexSrc.href);
+  assert.equal(previous.status(), 200);
+  assert.ok(
+    (await previous.text()).includes("<code>dag-hourglass-layers</code>"),
   );
   const family = page.locator('[data-family="fixed-ports"]');
   const familyCount = Number(await family.locator("small").textContent());

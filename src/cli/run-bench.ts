@@ -84,12 +84,18 @@ async function main(): Promise<void> {
           ...meta,
           dragLabHref: "./drag/",
         },
-        (html) => {
-          const name =
-            createHash("sha256").update(html).digest("hex").slice(0, 24) +
-            ".html";
+        (caseId, html) => {
+          // Pages replaces the whole site at once. A tab with yesterday's index
+          // must still find the drawing even when its timing or geometry changes.
+          if (!/^[a-z0-9][a-z0-9-]*$/.test(caseId))
+            throw new Error("Unsafe public case ID: " + caseId);
+          const name = caseId + ".html";
+          const version = createHash("sha256")
+            .update(html)
+            .digest("hex")
+            .slice(0, 24);
           writeFileSync(resolve(dir, name), html);
-          return "./plates/" + name;
+          return "./plates/" + name + "?v=" + version;
         },
       ),
     );
